@@ -51,7 +51,7 @@
 - macOS 需要 Xcode 命令行工具、Python、Homebrew 和 `brew install openssl@3`。运行 `export CSC_IDENTITY_AUTO_DISCOVERY=false`，使用本机架构的 Node 和可用的系统钥匙串。不要用 Rosetta、模拟钥匙串或关闭沙箱来填补证据。
 - 依次执行 `npm ci`、`npm run typecheck`、`node docs/v1.4/checklist.mjs --check-docs`、`npm run dist`。最后按平台运行 `npm run verify:native -- win32-x64 --full`、`npm run verify:native -- darwin-arm64 --full` 或 `npm run verify:native -- darwin-x64 --full`。CI 对同版提交手动触发 `.github/workflows/phase-0.yml`，三组独立运行。
 
-**判定和证据。** `scripts/verify-native.mjs` 核对平台，安装到全新临时目录。Windows 从 EXE 安装并验证随包的 OpenSSL 3 DLL，存储探针启动时去掉构建机 PATH。macOS 只读挂载 DMG 并复制应用，检查模块没有依赖构建机的非系统动态库。逐项比对已安装的 app.asar 与 out，校验解包的原生模块与向量扩展。保留每次的 `release/verification-*.json`、安装包哈希、运行结果和对应 CI 运行编号。CI 仅归档脱敏 JSON，保留 14 天。
+**判定和证据。** `scripts/verify-native.mjs` 核对平台，安装到全新临时目录。Windows 从 EXE 安装并在 better_sqlite3.node 同目录验证随包的 OpenSSL 3 DLL，存储探针启动时去掉构建机 PATH。macOS 只读挂载 DMG 并复制应用，检查模块没有依赖构建机的非系统动态库。逐项比对已安装的 app.asar 与 out，校验解包的原生模块与向量扩展。保留每次的 `release/verification-*.json`、安装包哈希、运行结果和对应 CI 运行编号。CI 仅归档脱敏 JSON，保留 14 天。
 
 - 0.1a 由 `tests/desktop.test.mjs` 核验空目录、窗口版本、已打包状态和沙箱。0.1b 由 `src/worker/storage/database.ts` 在每次打开核心、全文及向量库时检查加密、外键与 JSON 函数，任一检查失败就拒绝该连接。原生模块以 app.asar.unpacked 形式随包交付。
 - 0.1c、0.1d 由 `tests/storage.test.mjs` 在首次写入、退出重开、移走向量库、放回再开四次进程间核对同一摘要及全文、精确查询来源。向量正常时距离为 0，移走时向量结果为空且全文可查。缺少扩展或恢复失败保留验收缺口。安装专项通过后再跑其余回归，记录中的 `regression` 仅在其余测试全部成功后写成 `passed`。
@@ -76,6 +76,9 @@
 - P1 验证脚本误判。首轮 arm64 DMG 在空目录安装后，16 个应用文件与构建结果一致。检查动态库时将 `dist/vec0.dylib` 当作外部依赖。按 [Apple otool 说明](https://github.com/apple-oss-distributions/cctools/blob/main/man/otool-classic.1#L72-L79) 和锁定的两个架构的二进制头核实，此行是 LC_ID_DYLIB，实际加载项是 /usr/lib/libSystem.B.dylib。改为独立读取库标识后只跳过匹配的首行，.node 的每一项仍需校验。`node --test tests/native-package.test.mjs` 验证合法标识、标识错配、缺失依赖、重复项和外部 OpenSSL 路径。第二轮 arm64 原生复测通过此检查。
 - P1 首轮 Windows x64。NSIS 安装和 16 个构建文件核对成功，桌面用例 3/3，存储 0/3。首次存储探针返回 1，现有记录无法区分加载、打开和写入阶段。新增诊断仅允许固定步骤、错误码和预设文件存在性，不输出路径、原始异常或正文。
 - [第二轮运行 51400723909](https://github.com/bitwaters/email-ai/actions/runs/51400723909) 对应 [78dbdc7](https://github.com/bitwaters/email-ai/commit/78dbdc7fd120d355d8e89ad166b3aeaddb430718)。arm64 安装专项 6/6，工作台 1.7b 重启后显示宽度为 224 和 358，符合 1024 像素视口的布局上限。原测试在 1280 像素下保存，重启后直接读取默认窗口。改为在同一尺寸复测实际宽度并直接断言两个保存值，仍要求重启后保留调整结果。
+- 首轮 Intel Mac 生成并安装 x64 DMG，16 个应用文件核对成功，同样在库标识检查处停止。
+- [第三轮运行 51402747003](https://github.com/bitwaters/email-ai/actions/runs/51402747003) 对应 [d95fa1c](https://github.com/bitwaters/email-ai/commit/d95fa1c4c2f89a2938fb9693e00728b4a1f1d13f)，补充 Windows 脱敏诊断和等视口测试。
+- Windows 加载排查。按 [libuv 的 Windows 实现](https://github.com/nodejs/node/blob/v24.24.0/deps/uv/src/win/dl.c#L42)、[微软的 DLL 搜索顺序](https://learn.microsoft.com/windows/win32/dlls/dynamic-link-library-search-order) 和 [Electron 的解包路径](https://github.com/electron/electron/blob/v45.8.2/shell/common/asar/archive.cc#L458-L460)，将 libcrypto 从程序根目录移到解包后的 better_sqlite3.node 旁。核对安装 DLL 哈希且保留清理 PATH 的验证条件。等待对应平台复测。
 
 ## 交接
 

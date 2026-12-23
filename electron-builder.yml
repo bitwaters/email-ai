@@ -16,8 +16,10 @@ mac:
   artifactName: Relay-${version}-${arch}.${ext}
 win:
   target: nsis
-  extraFiles:
+  # libuv loads native addons with LOAD_WITH_ALTERED_SEARCH_PATH.
+  extraResources:
     - from: native-runtime
+      to: app.asar.unpacked/node_modules/better-sqlite3/build/Release
       filter: ["libcrypto*.dll"]
 linux:
   target: zip

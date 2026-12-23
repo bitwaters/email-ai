@@ -67,9 +67,9 @@ if (mac) {
   checkMacLibraries(output('otool', ['-L', vector]), output('otool', ['-D', vector]))
   crypto = 'static libcrypto'
 } else if (windows) {
-  const dlls = readdirSync(dest).filter((file) => /^libcrypto-3.*\.dll$/i.test(file))
+  const dlls = readdirSync(dirname(addon)).filter((file) => /^libcrypto-3.*\.dll$/i.test(file))
   assert.equal(dlls.length, 1)
-  const hash = await sha(join(dest, dlls[0]))
+  const hash = await sha(join(dirname(addon), dlls[0]))
   assert.equal(hash, await sha(join('native-runtime', dlls[0])))
   crypto = { name: dlls[0], sha256: hash }
 }
