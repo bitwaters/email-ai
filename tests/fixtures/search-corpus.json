@@ -1,0 +1,222 @@
+[
+  {
+    "id": "m000",
+    "text": "Warehouse inventory count starts tomorrow."
+  },
+  {
+    "id": "m001",
+    "text": "Annulation de réservation du restaurant."
+  },
+  {
+    "id": "m002",
+    "text": "Manuscript submission receipt."
+  },
+  {
+    "id": "m003",
+    "text": "Drug recall notice for batch RX-001."
+  },
+  {
+    "id": "m004",
+    "text": "Water leakage repairs in the east tunnel."
+  },
+  {
+    "id": "m005",
+    "text": "Concrete delivery schedule C30."
+  },
+  {
+    "id": "m006",
+    "text": "Drawing MEP-B2-R3 for roof construction."
+  },
+  {
+    "id": "m007",
+    "text": "DHL AWB 8829104 held by French customs. Please provide EORI and signed invoice."
+  },
+  {
+    "id": "m017",
+    "text": "Port unloading delayed by a strike."
+  },
+  {
+    "id": "m018",
+    "text": "Candidate interview schedule, accounting team."
+  },
+  {
+    "id": "m019",
+    "text": "Database disk usage alert."
+  },
+  {
+    "id": "m020",
+    "text": "Cold chain packing instructions."
+  },
+  {
+    "id": "m021",
+    "text": "Wind turbine blade maintenance checklist."
+  },
+  {
+    "id": "m022",
+    "text": "Updated records. Flight cancellation notice AF-021. Additional supporting documents to follow."
+  },
+  {
+    "id": "m023",
+    "text": "Enrollment deadline postponed due to snow."
+  },
+  {
+    "id": "m024",
+    "text": "Hospital nurse duty roster for the holidays."
+  },
+  {
+    "id": "m025",
+    "text": "Expected payment date for outstanding balance is January 18."
+  },
+  {
+    "id": "m026",
+    "text": "Pump station vibration test results."
+  },
+  {
+    "id": "m027",
+    "text": "Trois échantillons couleur pour Lyon. Devis de transport."
+  },
+  {
+    "id": "m038",
+    "text": "Exhibition booth setup guide."
+  },
+  {
+    "id": "m039",
+    "text": "Court hearing scheduled for March 12."
+  },
+  {
+    "id": "m040",
+    "text": "Software release notes, build V3.20."
+  },
+  {
+    "id": "m041",
+    "text": "Warehouse lease renewal reminder."
+  },
+  {
+    "id": "m042",
+    "text": "Solar inverter fault alarm on array seven."
+  },
+  {
+    "id": "m043",
+    "text": "Flight cancellation notice AF-021."
+  },
+  {
+    "id": "m044",
+    "text": "Drug shipment batch RX-010."
+  },
+  {
+    "id": "m045",
+    "text": "Ventilation repairs in the east tunnel."
+  },
+  {
+    "id": "m046",
+    "text": "Remise sur le montant TTC de la facture 2026-0412."
+  },
+  {
+    "id": "m047",
+    "text": "Updated records. Basement drawing MEP-B2-R03 submitted for review only. Additional supporting documents to follow."
+  },
+  {
+    "id": "m048",
+    "text": "DHL AWB 8829105 released by Belgian customs."
+  },
+  {
+    "id": "m058",
+    "text": "Port loading safety manual."
+  },
+  {
+    "id": "m059",
+    "text": "Candidate travel reimbursement."
+  },
+  {
+    "id": "m060",
+    "text": "Contract renewal terms for next year."
+  },
+  {
+    "id": "m061",
+    "text": "Updated records. Cold chain temperature excursion on delivery. Additional supporting documents to follow."
+  },
+  {
+    "id": "m062",
+    "text": "Wind turbine tower inspection checklist."
+  },
+  {
+    "id": "m063",
+    "text": "Confirmation de réservation de chambre à l’hôtel."
+  },
+  {
+    "id": "m064",
+    "text": "Peer review comments on the submitted manuscript."
+  },
+  {
+    "id": "m065",
+    "text": "Hospital equipment budget for the holidays."
+  },
+  {
+    "id": "m066",
+    "text": "Initial deposit was paid January 18."
+  },
+  {
+    "id": "m067",
+    "text": "Concrete compressive strength test report, lot C35."
+  },
+  {
+    "id": "m068",
+    "text": "Basement drawing MEP-B2-R03 submitted for review only."
+  },
+  {
+    "id": "m079",
+    "text": "Exhibition ticket sales figures."
+  },
+  {
+    "id": "m080",
+    "text": "Court filing fee receipt."
+  },
+  {
+    "id": "m081",
+    "text": "Database backup restoration drill."
+  },
+  {
+    "id": "m082",
+    "text": "Cold chain temperature excursion on delivery."
+  },
+  {
+    "id": "m083",
+    "text": "Solar panel cleaning schedule."
+  },
+  {
+    "id": "m084",
+    "text": "Flight confirmation AF-012."
+  },
+  {
+    "id": "m085",
+    "text": "Final examination postponed due to heavy snow."
+  },
+  {
+    "id": "m086",
+    "text": "Updated records. Water leakage repairs in the east tunnel. Additional supporting documents to follow."
+  },
+  {
+    "id": "m087",
+    "text": "Montant HT de la facture 2026-0421."
+  },
+  {
+    "id": "m088",
+    "text": "Pump station motor rated power 15 kW."
+  },
+  {
+    "id": "m089",
+    "text": "Devis demandé pour 500 pièces CIF Marseille, livraison par mer."
+  },
+  {
+    "id": "m100",
+    "text": "Updated records. Candidate interview schedule, accounting team. Additional supporting documents to follow."
+  },
+  {
+    "id": "m101",
+    "text": "Contract termination terms."
+  },
+  {
+    "id": "m102",
+    "text": "Software release rollback completed, build V3.02."
+  }
+]

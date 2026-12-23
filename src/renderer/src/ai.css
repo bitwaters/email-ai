@@ -1,0 +1,203 @@
+.ai-pane {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ai-pane .ai-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.ai-pane .ai-line h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.ai-pane .ai-line > span {
+  min-width: 0;
+}
+.ai-pane .ai-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.ai-pane :is(button, select, input:not([type='checkbox'])) {
+  padding: 6px 9px;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  min-width: 0;
+  font-size: 13px;
+}
+.ai-pane :is(select, input:not([type='checkbox']), .ai-secondary) {
+  border-color: #e2e0de;
+  background: white;
+}
+.ai-pane select {
+  max-width: 62%;
+}
+.ai-pane button:not(.ai-primary):hover {
+  background: #eeedeb;
+}
+.ai-pane button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ai-pane .ai-primary {
+  background: #0075de;
+  color: white;
+  justify-content: center;
+}
+.ai-pane .ai-primary:hover {
+  background: #0066c5;
+}
+.ai-pane svg {
+  width: 16px;
+  height: 16px;
+}
+.ai-pane details,
+.ai-note {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.ai-note .ai-line {
+  padding: 2px 0;
+}
+.ai-note button {
+  padding: 5px;
+}
+.ai-pane .ai-warn {
+  color: #92540a;
+}
+.ai-pane summary {
+  font-size: 13px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.ai-pane details[open] > summary svg {
+  transform: rotate(90deg);
+}
+.ai-pane .ai-empty {
+  text-align: center;
+  padding: 28px 8px;
+}
+.ai-pane label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ai-pane input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--blue);
+}
+.ai-pane .ai-edit,
+.ai-history {
+  display: grid;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f7f7f6;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.ai-pane .ai-edit > .ai-actions {
+  justify-content: flex-end;
+}
+.ai-pane .ai-form,
+.ai-totals,
+.ai-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.ai-pane .ai-form label {
+  display: grid;
+  gap: 4px;
+}
+.ai-pane .ai-form button {
+  align-self: end;
+}
+.ai-totals > div {
+  background: #f7f7f6;
+  padding: 14px;
+  border-radius: 8px;
+}
+.ai-totals strong {
+  display: block;
+  font-size: 18px;
+  margin: 6px 0;
+}
+.ai-totals small {
+  display: inline;
+  font-weight: 400;
+}
+.ai-totals progress {
+  width: 100%;
+  height: 5px;
+  accent-color: var(--blue);
+}
+.ai-pane [role='status']:not(:empty) {
+  padding-top: 8px;
+  color: #165e91;
+}
+@media (max-width: 610px) {
+  .settings-grid:has(.ai-pane) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .settings-grid:has(.ai-pane) aside {
+    display: flex;
+    overflow-x: auto;
+    border: 0;
+  }
+  .settings-grid:has(.ai-pane) aside button {
+    width: auto;
+    white-space: nowrap;
+  }
+  .ai-note .ai-line {
+    flex-wrap: wrap;
+  }
+}
+
+.preferences .setup:has(.ai-pane) {
+  justify-items: stretch;
+  align-items: stretch;
+}
+.preferences .ai-pane summary {
+  margin: 2px 0;
+}
+.preferences .ai-pane input,
+.preferences .ai-pane select {
+  margin-top: 0;
+}
+.preferences .ai-pane fieldset {
+  min-inline-size: 0;
+}
+.preferences .ai-pane .ai-line select {
+  width: auto;
+  min-width: 0;
+}
+.preferences .ai-pane label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preferences .ai-pane .ai-form label {
+  display: grid;
+  gap: 4px;
+}
+.preferences .ai-pane details[open] summary svg {
+  transform: rotate(90deg);
+}
+.preferences .ai-pane .ai-line h3 {
+  white-space: nowrap;
+}

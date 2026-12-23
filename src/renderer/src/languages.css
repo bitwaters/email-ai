@@ -1,0 +1,102 @@
+.editor-terms form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 6px 0;
+}
+.editor-terms form > * {
+  min-width: 0;
+}
+.editor-terms textarea {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.brief {
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 6px 0 10px;
+  color: #343330;
+  overflow-wrap: anywhere;
+}
+.brief span {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eaf3fa;
+  color: #165689;
+  font-size: 12px;
+}
+.brief p {
+  margin: 4px 0;
+  color: #54514c;
+}
+.brief details {
+  font-size: 13px;
+  color: #77736e;
+}
+.brief q {
+  color: #716e67;
+}
+.language-settings {
+  margin: 10px 0;
+  padding: 8px 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+}
+.language-settings label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.language-settings small,
+.read-languages small {
+  color: var(--muted);
+}
+.read-languages,
+.suggest-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #615d59;
+}
+.read-languages {
+  margin: 10px 0;
+}
+.body-view .read-languages :is(button, select) {
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: #565550;
+  font-size: 13px;
+}
+.body-view .read-languages button:hover {
+  background: #f3f3f1;
+}
+.body-view .read-languages button[aria-pressed='true'] {
+  color: #005bab;
+  background: #e7f1fc;
+}
+.read-languages select {
+  max-width: 93px;
+}
+.read-languages small {
+  font-size: 12px;
+  margin-left: auto;
+}
+.body-view .read-languages + iframe {
+  margin-top: 6px;
+}
+.brief summary {
+  cursor: pointer;
+}
+.brief details p {
+  padding-left: 10px;
+  border-left: 2px solid #e5e5e3;
+}
+.read-languages [aria-pressed='true'],
+.composer .suggest-tools [aria-pressed='true'] {
+  background: #e7f1fc;
+  color: #005bab;
+}

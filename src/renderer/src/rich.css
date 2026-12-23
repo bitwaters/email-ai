@@ -1,0 +1,149 @@
+.format {
+  border-bottom: 1px solid #e9e8e6;
+  padding: 6px 19px;
+  max-height: 25%;
+  overflow: auto;
+  flex: none;
+}
+.format [role='toolbar'],
+.tool-panel {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.format i {
+  height: 16px;
+  width: 1px;
+  background: #e3e1df;
+  margin: 0 3px;
+}
+.format button,
+.format label,
+.format select {
+  border-radius: 4px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  padding: 0 7px;
+  color: #383633;
+  cursor: pointer;
+}
+.format select {
+  max-width: 102px;
+}
+.format label {
+  position: relative;
+}
+.format input[type='color'] {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.format button[aria-pressed='true'] {
+  background: #e8f2ff;
+  color: #005fab;
+}
+.format label:hover,
+.format select:hover {
+  background: #f3f2f1;
+}
+.format .insert-phrase {
+  margin-left: auto;
+  color: #005bab;
+}
+.tool-panel {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.tool-panel input:not([type='color']) {
+  width: 45%;
+  min-width: 190px;
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+.rich-host .tiptap {
+  outline: none;
+  min-height: 150px;
+  overflow-wrap: anywhere;
+}
+.rich-host .tiptap > p:first-child:only-child:has(> br:only-child)::before {
+  content: '写下邮件正文…';
+  color: #96938d;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.rich-host :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.rich-host ul {
+  list-style: disc;
+}
+.rich-host ol {
+  list-style: decimal;
+}
+.rich-host a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.rich-host blockquote {
+  padding-left: 12px;
+  border-left: 3px solid #c9c7c2;
+  color: #555;
+}
+.rich-host hr {
+  border-color: var(--line);
+  margin: 16px 0;
+}
+.rich-host h1 {
+  font-size: 1.5em;
+  font-weight: 650;
+}
+.rich-host h2 {
+  font-size: 1.3em;
+}
+.rich-host h3 {
+  font-weight: 650;
+}
+.rich-host table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+.rich-host td,
+.rich-host th {
+  position: relative;
+  vertical-align: top;
+  padding: 5px 8px;
+  min-width: 35px;
+  border: 1px solid #b9b9b9;
+}
+.rich-host .tableWrapper {
+  overflow: auto;
+}
+.rich-host .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0075de20;
+  pointer-events: none;
+}
+.rich-host .column-resize-handle {
+  position: absolute;
+  width: 3px;
+  top: 0;
+  bottom: -2px;
+  right: -2px;
+  pointer-events: none;
+  background: #4997df;
+}
+.rich-host .resize-cursor {
+  cursor: col-resize;
+}

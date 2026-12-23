@@ -1,0 +1,53 @@
+name: Relay native package verification
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: darwin-arm64
+          - os: macos-15-intel
+            target: darwin-x64
+          - os: windows-2025
+            target: win32-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global npm@11.19.1
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install openssl:x64-windows
+          if ($LASTEXITCODE -ne 0) { throw 'OpenSSL installation failed' }
+          "OPENSSL_ROOT_DIR=$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows" >> $env:GITHUB_ENV
+          "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin" >> $env:GITHUB_PATH
+      - if: runner.os == 'macOS'
+        run: |
+          brew list openssl@3 || brew install openssl@3
+          echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node docs/v1.4/checklist.mjs --check-docs
+      - run: npm run dist
+      - name: Install package in a clean directory and run installed tests
+        run: npm run verify:native -- ${{ matrix.target }} --full
+      - name: Keep installation evidence even if a later regression fails
+        if: ${{ !cancelled() && hashFiles('release/verification-*.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: T0-07-${{ matrix.target }}-${{ github.run_attempt }}
+          path: release/verification-${{ matrix.target }}-*.json
+          if-no-files-found: error
+          retention-days: 14

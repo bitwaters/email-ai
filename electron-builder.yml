@@ -1,0 +1,32 @@
+appId: app.relaymail.desktop
+productName: Relay
+directories:
+  output: release
+files:
+  - out/**/*
+  - "!node_modules/better-sqlite3/prebuilds/**"
+  - "!node_modules/better-sqlite3/{src,deps}/**"
+  - "!node_modules/better-sqlite3/build/Release/test_extension.node"
+  - "!node_modules/better-sqlite3/build/Release/*.a"
+  - "!node_modules/better-sqlite3/build/Release/obj*/**"
+asar: true
+electronDist: node_modules/electron/dist
+mac:
+  target: dmg
+  artifactName: Relay-${version}-${arch}.${ext}
+win:
+  target: nsis
+  extraFiles:
+    - from: native-runtime
+      filter: ["libcrypto*.dll"]
+linux:
+  target: zip
+npmRebuild: false
+asarUnpack:
+  - "**/*.node"
+  - "**/sqlite-vec-*/vec0.*"
+nsis:
+  artifactName: Relay-${version}-${arch}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  runAfterFinish: false

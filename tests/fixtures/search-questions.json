@@ -1,0 +1,390 @@
+{
+  "classes": {
+    "number": [
+      "2026-0412",
+      "MEP-B2-R03",
+      "R03",
+      "15kW",
+      "15 kW",
+      "8829104",
+      "MEP-B9-R09",
+      "-15 kW",
+      "RX-001",
+      "ZZ-870009"
+    ],
+    "common": [
+      "复核",
+      "invoice",
+      "王敏",
+      "港口",
+      "压缩机",
+      "项目",
+      "合同",
+      "仓库",
+      "缺席",
+      "不存在的流星站"
+    ]
+  },
+  "questions": [
+    {
+      "text": "法国海关滞留",
+      "expected": [
+        "m007"
+      ],
+      "negative": "m048"
+    },
+    {
+      "text": "快递清关受阻",
+      "expected": [
+        "m007"
+      ],
+      "negative": "m048"
+    },
+    {
+      "text": "马赛港报价",
+      "expected": [
+        "m089"
+      ],
+      "negative": "m027"
+    },
+    {
+      "text": "发往马赛的询价",
+      "expected": [
+        "m089"
+      ],
+      "negative": "m027"
+    },
+    {
+      "text": "地下室图纸复核",
+      "expected": [
+        "m068",
+        "m047"
+      ],
+      "negative": "m006"
+    },
+    {
+      "text": "地下室施工图审查",
+      "expected": [
+        "m068",
+        "m047"
+      ],
+      "negative": "m006"
+    },
+    {
+      "text": "泵站电机功率",
+      "expected": [
+        "m088"
+      ],
+      "negative": "m026"
+    },
+    {
+      "text": "水泵额定功率",
+      "expected": [
+        "m088"
+      ],
+      "negative": "m026"
+    },
+    {
+      "text": "混凝土强度报告",
+      "expected": [
+        "m067"
+      ],
+      "negative": "m005"
+    },
+    {
+      "text": "混凝土抗压试验",
+      "expected": [
+        "m067"
+      ],
+      "negative": "m005"
+    },
+    {
+      "text": "发票含税折扣",
+      "expected": [
+        "m046"
+      ],
+      "negative": "m087"
+    },
+    {
+      "text": "含税金额折让",
+      "expected": [
+        "m046"
+      ],
+      "negative": "m087"
+    },
+    {
+      "text": "尾款预计付款日期",
+      "expected": [
+        "m025"
+      ],
+      "negative": "m066"
+    },
+    {
+      "text": "余款何时支付",
+      "expected": [
+        "m025"
+      ],
+      "negative": "m066"
+    },
+    {
+      "text": "隧道渗水",
+      "expected": [
+        "m004",
+        "m086"
+      ],
+      "negative": "m045"
+    },
+    {
+      "text": "隧道漏水修复",
+      "expected": [
+        "m004",
+        "m086"
+      ],
+      "negative": "m045"
+    },
+    {
+      "text": "医院排班",
+      "expected": [
+        "m024"
+      ],
+      "negative": "m065"
+    },
+    {
+      "text": "护士值班安排",
+      "expected": [
+        "m024"
+      ],
+      "negative": "m065"
+    },
+    {
+      "text": "药品召回",
+      "expected": [
+        "m003"
+      ],
+      "negative": "m044"
+    },
+    {
+      "text": "药品撤回通知",
+      "expected": [
+        "m003"
+      ],
+      "negative": "m044"
+    },
+    {
+      "text": "课程考试延期",
+      "expected": [
+        "m085"
+      ],
+      "negative": "m023"
+    },
+    {
+      "text": "期末考推迟",
+      "expected": [
+        "m085"
+      ],
+      "negative": "m023"
+    },
+    {
+      "text": "论文同行评审",
+      "expected": [
+        "m064"
+      ],
+      "negative": "m002"
+    },
+    {
+      "text": "稿件外审意见",
+      "expected": [
+        "m064"
+      ],
+      "negative": "m002"
+    },
+    {
+      "text": "航班取消",
+      "expected": [
+        "m043",
+        "m022"
+      ],
+      "negative": "m084"
+    },
+    {
+      "text": "取消的班机",
+      "expected": [
+        "m043",
+        "m022"
+      ],
+      "negative": "m084"
+    },
+    {
+      "text": "酒店预订确认",
+      "expected": [
+        "m063"
+      ],
+      "negative": "m001"
+    },
+    {
+      "text": "住宿预订回执",
+      "expected": [
+        "m063"
+      ],
+      "negative": "m001"
+    },
+    {
+      "text": "光伏逆变器故障",
+      "expected": [
+        "m042"
+      ],
+      "negative": "m083"
+    },
+    {
+      "text": "太阳能变流器报警",
+      "expected": [
+        "m042"
+      ],
+      "negative": "m083"
+    },
+    {
+      "text": "风机叶片检修",
+      "expected": [
+        "m021"
+      ],
+      "negative": "m062"
+    },
+    {
+      "text": "风电叶片维护",
+      "expected": [
+        "m021"
+      ],
+      "negative": "m062"
+    },
+    {
+      "text": "仓库盘点",
+      "expected": [
+        "m000"
+      ],
+      "negative": "m041"
+    },
+    {
+      "text": "库存清点",
+      "expected": [
+        "m000"
+      ],
+      "negative": "m041"
+    },
+    {
+      "text": "冷链温度超限",
+      "expected": [
+        "m082",
+        "m061"
+      ],
+      "negative": "m020"
+    },
+    {
+      "text": "冷藏运输超温",
+      "expected": [
+        "m082",
+        "m061"
+      ],
+      "negative": "m020"
+    },
+    {
+      "text": "软件发布回滚",
+      "expected": [
+        "m102"
+      ],
+      "negative": "m040"
+    },
+    {
+      "text": "版本上线回退",
+      "expected": [
+        "m102"
+      ],
+      "negative": "m040"
+    },
+    {
+      "text": "数据库备份恢复",
+      "expected": [
+        "m081"
+      ],
+      "negative": "m019"
+    },
+    {
+      "text": "数据还原演练",
+      "expected": [
+        "m081"
+      ],
+      "negative": "m019"
+    },
+    {
+      "text": "合同续签",
+      "expected": [
+        "m060"
+      ],
+      "negative": "m101"
+    },
+    {
+      "text": "协议延期",
+      "expected": [
+        "m060"
+      ],
+      "negative": "m101"
+    },
+    {
+      "text": "法律听证日期",
+      "expected": [
+        "m039"
+      ],
+      "negative": "m080"
+    },
+    {
+      "text": "庭审时间",
+      "expected": [
+        "m039"
+      ],
+      "negative": "m080"
+    },
+    {
+      "text": "招聘面试安排",
+      "expected": [
+        "m018",
+        "m100"
+      ],
+      "negative": "m059"
+    },
+    {
+      "text": "应聘面谈",
+      "expected": [
+        "m018",
+        "m100"
+      ],
+      "negative": "m059"
+    },
+    {
+      "text": "展会摊位布置",
+      "expected": [
+        "m038"
+      ],
+      "negative": "m079"
+    },
+    {
+      "text": "展览搭建",
+      "expected": [
+        "m038"
+      ],
+      "negative": "m079"
+    },
+    {
+      "text": "港口装卸延误",
+      "expected": [
+        "m017"
+      ],
+      "negative": "m058"
+    },
+    {
+      "text": "码头卸货延迟",
+      "expected": [
+        "m017"
+      ],
+      "negative": "m058"
+    }
+  ]
+}

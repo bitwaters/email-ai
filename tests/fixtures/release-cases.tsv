@@ -1,0 +1,101 @@
+行业	语言	判定	来信	任务（= 表示原句）	已发	承诺	时间原文	完成证据对应任务
+工程	zh	任务	基坑西侧支护记录见附件。请复核数量。	复核数量
+工程	zh	任务	请你核对吊装作业半径	=	我会核对起重机选型	我会核对起重机选型
+工程	zh	任务	塔吊基础图尚未获批。请反馈复核意见。	反馈复核意见
+工程	zh	任务	请提供二次灌浆施工记录	=
+工程	zh	任务	请确认收到地下室 R4。	确认收到 R4	已收到 R4。			确认收到 R4
+工程	zh	任务	幕墙淋水试验完成。请验收。	人工确认验收
+工程	zh	任务	临边防护缺失。请整改。	人工确认整改
+工程	zh	任务	排水图升级。请你周四前提交名单。	提交名单			周四前
+工程	en	任务	Please review the concrete strength report	=	I will check the curing log	I will check the curing log
+工程	en	任务	Please confirm the beam depth in section C	=
+工程	en	任务	Please send the latest survey sheet	=
+工程	fr	任务	Merci de confirmer la pente du toit	=
+工程	fr	任务	Merci de confirmer le diamètre du tuyau	=
+财务	zh	任务	本月租金仍在途。请核对实际到账。	核对实际到账
+财务	zh	任务	请联系客户确认预计付款日期。	联系客户确认预计付款日	我会打电话给财务部	我会打电话给财务部
+财务	zh	任务	差旅报销单已提交。请审批。	人工确认审批
+财务	zh	任务	请核对本月增值税金额	=
+财务	zh	任务	请发送已盖章的银行对账单	=
+财务	zh	任务	请提供项目二季度支出凭证	=	我将整理支出明细	我将整理支出明细
+财务	en	任务	Please send the signed invoice	提交签章发票
+财务	en	任务	Please confirm the balance of our deposit	=
+财务	en	任务	Please review the revised payroll calculation	=
+财务	fr	任务	Merci de confirmer le montant hors taxes	=
+财务	fr	任务	Merci de confirmer le taux de remise	=
+行政	zh	任务	请你提交参会名单。	提交名单
+行政	zh	任务	请在 12 月 24 日提交清单。	提交清单			12 月 24 日
+行政	zh	任务	请协助安排来宾车辆	=
+行政	zh	任务	请您更新办公楼应急联系人	=	我会通知值班人员	我会通知值班人员
+行政	zh	任务	请帮忙预订培训教室	=
+行政	zh	任务	请提供年度用印汇总表	=
+行政	zh	任务	请你修订轮班制度	=
+行政	zh	任务	请提交资产移交记录	=
+行政	en	任务	Please send your travel itinerary	=	I will book a train ticket	I will book a train ticket
+行政	en	任务	Please review the new leave policy	=
+行政	fr	任务	Merci de confirmer la salle de formation	=
+行政	fr	任务	Merci de confirmer votre participation	=
+物流	zh	任务	空运单已出。请提供签章发票。	提交签章发票
+物流	zh	任务	出库单更新。请你复核数量。	复核数量
+物流	zh	任务	请发送冷链温度曲线	=
+物流	zh	任务	请你确认收货仓库的入口	=	我会核查仓库门牌	我会核查仓库门牌
+物流	zh	任务	请核对拼箱重量	=
+物流	zh	任务	请提供 500 件的离岸报价。	提供 500 件报价
+物流	zh	任务	请答复 3 个色卡寄送计划。	答复 3 份色卡寄送安排
+物流	en	任务	Please confirm the EORI for shipment DX18	核实渠道后补充 EORI
+物流	en	任务	Please review the route to the east terminal	=
+物流	en	任务	Please send the packing list for unit M	=
+物流	fr	任务	Merci de confirmer la date de livraison	=
+物流	fr	任务	Merci de confirmer le devis CIF pour 500 pièces	提供 500 件报价
+通知	zh	任务	请你检查家庭会员到期日	=
+通知	zh	任务	请您选择一场图书馆讲座	=
+通知	en	任务	Please confirm the appointment at our clinic	=
+通知	fr	任务	Merci de confirmer votre inscription au concert	=
+工程	zh	待确认	如果方案变化，请提交清单。	提交清单
+工程	zh	待确认	能否请你复核数量？	复核数量
+行政	zh	待确认	有空请帮忙确认接待地点	=
+行政	zh	待确认	如果领导参会，请提交名单。	提交名单
+物流	zh	待确认	如果改走海运，请提供签章发票。	提交签章发票
+财务	zh	待确认	如果已经结算，请核对实际到账。	核对实际到账
+物流	zh	待确认	船期可能需要调整。能否请您提交清单？	提交清单
+工程	zh	待确认	如果拆模完成，请验收。	人工确认验收
+工程	zh	承诺	测量控制点的编号已发给你。		我会提供测量报告	我会提供测量报告
+工程	zh	承诺	设备调试日志在共享目录。		我将检查故障代码	我将检查故障代码
+工程	en	承诺	The foundation design is still under review		I will prepare an overlay	I will prepare an overlay
+财务	zh	承诺	上次对账记录已经封存。		我会提供新账期的资料	我会提供新账期的资料
+财务	en	承诺	The receipt is ready to download		I will archive the receipt	I will archive the receipt
+行政	zh	承诺	下次会议改在西楼。		我会更新会场指引	我会更新会场指引
+行政	en	承诺	The board has received the brief		I will distribute the minutes	I will distribute the minutes
+物流	zh	承诺	司机已抵达一号门。		我会安排卸货	我会安排卸货
+物流	en	承诺	Pallet labels are ready		I will print the labels	I will print the labels
+通知	zh	承诺	本期读书会主题是古典文学。		我会准备发言稿	我会准备发言稿
+工程	zh	无行动	西区钢结构已完成吊装。
+工程	zh	无行动	雨棚复测由王工跟进，抄送知悉。
+工程	zh	无行动	请委托李工负责提交名单。
+工程	en	无行动	Site diary archived for reference
+工程	fr	无行动	La dalle a été coulée hier
+工程	en	无行动	Out of office. Please send questions to reception.
+财务	zh	无行动	银行流水已生成，无需回复。
+财务	zh	无行动	电子收据将在结算后归档。		我不会调整税率。
+财务	en	无行动	Your card was credited EUR 75. No action required.
+财务	en	无行动	The late fee was waived
+财务	fr	无行动	Le règlement a été enregistré
+财务	fr	无行动	Avoir disponible dans votre espace client
+行政	zh	无行动	上周例会记录已归档。		如果需要，我会协助核对。
+行政	zh	无行动	食堂午餐供应调整，供知悉。
+行政	zh	无行动	请各部门知悉。培训延期。
+行政	en	无行动	The new calendar has been published
+行政	fr	无行动	La salle de réunion sera fermée
+行政	fr	无行动	Le contrat a été signé par la direction
+物流	zh	无行动	国内包裹已由前台签收。
+物流	zh	无行动	承运人已完成报关。		自动回复，我会转交通知。
+物流	en	无行动	Your parcel has left the depot
+物流	en	无行动	Delivery status notification: mailbox unavailable
+物流	fr	无行动	Votre colis est en transit
+物流	fr	无行动	La livraison est terminée
+通知	zh	无行动	市政供水恢复正常。
+通知	zh	无行动	您的图书已经归还。		请您发送下一期书目。
+通知	en	无行动	Subscription renewed. No action required.
+通知	en	无行动	The concert has been cancelled
+通知	fr	无行动	Votre mot de passe a été modifié
+通知	fr	无行动	La lettre mensuelle est disponible

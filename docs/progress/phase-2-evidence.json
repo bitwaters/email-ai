@@ -1,0 +1,493 @@
+{
+  "version": "0.3.0",
+  "scope": "C15 / C20，本地合成邮箱及协议替身。每行是独立场景或标注步骤执行后的累计值。",
+  "command": "node --test tests/faults.test.mjs",
+  "fields": {
+    "tasks": "当前本机任务数",
+    "network": "测试服务观察到的 SMTP 信封或 HTTP 提交次数，含明确拒绝",
+    "accepted": "测试服务接受的 DATA 或 POST 次数，不代表最终送达",
+    "copies": "本机模拟服务中的 Sent 副本数。仅在测试副本步骤时写入",
+    "refs": "当前所有草稿版本的附件引用数",
+    "envelopes": "各次实际提交的完整信封，全部为合成地址"
+  },
+  "observations": [
+    {
+      "name": "2.3a/c/e",
+      "tasks": 10,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 5,
+      "envelopes": []
+    },
+    {
+      "name": "2.3b 忘带附件",
+      "tasks": 0,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3b 敏感",
+      "tasks": 0,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3b 异常回复",
+      "tasks": 0,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3b 变更",
+      "tasks": 0,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3d 迟到与跨账号",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3d 另发",
+      "tasks": 2,
+      "network": 2,
+      "accepted": 2,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ],
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3f 身份",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 3,
+      "envelopes": []
+    },
+    {
+      "name": "2.3f 权限",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 3,
+      "envelopes": []
+    },
+    {
+      "name": "2.3f 附件",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 3,
+      "envelopes": []
+    },
+    {
+      "name": "2.3f 策略",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 3,
+      "envelopes": []
+    },
+    {
+      "name": "2.3g/h 10",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3h 31",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3g/h 31",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3h -1",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3g/h -1",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3i/k smtp",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3i/k pool",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3i/k 504",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3i/k 202",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3j gmail",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 1,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3n gmail",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 1,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3j 补存失败",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3j 163",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 1,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3n 163",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 1,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3l 拒绝 bcc@example.test,cc@example.test",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3l 拒绝 wang@example.test,cc@example.test",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3l 拒绝 wang@example.test,bcc@example.test,cc@example.test,other@example.test",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3l 拒绝 wang@example.test,wang@example.test,cc@example.test,bcc@example.test",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3l 未授权子集",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test",
+          "bcc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3l 部分重试中断",
+      "tasks": 1,
+      "network": 2,
+      "accepted": 2,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test",
+          "cc@example.test",
+          "bcc@example.test"
+        ],
+        [
+          "bcc@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3m",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3o undo",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3o offline",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "2.3q 重连",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3p 保留证据",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3p 再确认清除",
+      "tasks": 0,
+      "network": 1,
+      "accepted": 1,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "2.3r 回滚",
+      "tasks": 1,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 3,
+      "envelopes": []
+    },
+    {
+      "name": "2.3r 清除后",
+      "tasks": 0,
+      "network": 0,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": []
+    },
+    {
+      "name": "451 有界",
+      "tasks": 1,
+      "network": 3,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ],
+        [
+          "wang@example.test"
+        ],
+        [
+          "wang@example.test"
+        ]
+      ]
+    },
+    {
+      "name": "550 永久",
+      "tasks": 1,
+      "network": 1,
+      "accepted": 0,
+      "copies": 0,
+      "refs": 0,
+      "envelopes": [
+        [
+          "wang@example.test"
+        ]
+      ]
+    }
+  ]
+}

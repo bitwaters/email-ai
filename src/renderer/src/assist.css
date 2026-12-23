@@ -1,0 +1,132 @@
+.compose-page {
+  position: relative;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+.composer .assist-button,
+.composer .suggest-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.composer .assist-button {
+  color: #176da9;
+}
+.composer .take {
+  color: white;
+  background: #0878d5;
+  padding: 5px 13px;
+  border-radius: 5px;
+}
+.composer .take:hover {
+  background: #006bc2;
+}
+.suggest-tools .spacer {
+  flex: 1;
+}
+.composer .suggest-tools button,
+.composer .suggest-tools select {
+  height: 30px;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.composer .suggest-tools select,
+.assist-extra select {
+  background: #f5f5f3;
+  max-width: 165px;
+}
+.assist-extra,
+.assist-notice {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+  padding: 6px 4px;
+}
+.assist-extra label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.assist-extra span {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.assist-notice {
+  color: #905011;
+}
+.assist-panel.near {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  max-height: 60%;
+  overflow: auto;
+  border-left: 2px solid #2680da;
+  background: #f2f8fe;
+  padding: 8px 12px;
+}
+.assist-panel .suggest-row textarea,
+.assist-panel .note-input {
+  field-sizing: content;
+  min-height: 1lh;
+  height: auto;
+  max-height: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assist-panel .note-input {
+  min-height: 105px;
+}
+.assist-panel small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #905011;
+  margin-block: 4px;
+}
+.assist-panel .suggest-row p {
+  white-space: pre-wrap;
+  color: #73716d;
+  padding-top: 8px;
+}
+.assist-panel[data-view='compare'] .suggest-row {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.assist-panel[data-view='compare'] textarea {
+  color: #125da6;
+}
+.assist-note {
+  font: 13px/1.6 system-ui;
+  color: #74736f;
+  margin: 12px 0;
+}
+.assist-panel .question {
+  display: block;
+  color: #676661;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.assist-panel .question input {
+  width: 100%;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.format [aria-label='正文格式']:has(.assist-button) {
+  gap: 2px;
+}
+.format [aria-label='正文格式']:has(.assist-button) :is(button, label, select) {
+  padding-inline: 4px;
+}
+.format [aria-label='正文格式']:has(.assist-button) select {
+  max-width: 81px;
+}
+.format [aria-label='正文格式']:has(.assist-button) i {
+  margin-inline: 1px;
+}

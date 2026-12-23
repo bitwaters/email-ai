@@ -1,0 +1,111 @@
+[
+  {
+    "id": "C01–03",
+    "text": "Pouvez-vous confirmer la remise de 8 % sur le montant TTC de la facture n°2026-0412 ?\nMerci de transmettre la facture corrigée avant ce vendredi.\nLes 200 cartons seront-ils expédiés mercredi prochain ?",
+    "actions": ["确认 8% 折扣的含税口径", "提供修正版发票", "确认 200 箱的发货安排"],
+    "zone": "Europe/Paris",
+    "sent": ["8% 按含税总额计算", "明天发修正版，200 箱仍按下周三发出", "请查收修正版"],
+    "promises": ["提供修正版发票"],
+    "done": ["确认 8% 折扣的含税口径", "确认 200 箱的发货安排"]
+  },
+  {
+    "id": "C04",
+    "text": "请联系客户确认预计付款日期。请核对实际到账。",
+    "actions": ["联系客户确认预计付款日", "核对实际到账"],
+    "sent": ["还没确认。", "客户已付款。"]
+  },
+  {
+    "id": "C05",
+    "text": "AWB 8829104 Please provide EORI and signed invoice within 48 hours.",
+    "actions": ["核实渠道后补充 EORI", "提交签章发票"],
+    "sent": ["已核实渠道，EORI: FR0000000"],
+    "done": ["核实渠道后补充 EORI"]
+  },
+  {
+    "id": "C06",
+    "text": "500 pièces CIF Marseille，3 échantillons couleur",
+    "actions": ["提供 500 件报价", "答复 3 份色卡寄送安排"],
+    "sent": ["色卡可以下周寄出。"],
+    "done": ["答复 3 份色卡寄送安排"]
+  },
+  {
+    "id": "C07",
+    "text": "USD 29.00 has been charged. No action required.",
+    "actions": []
+  },
+  {
+    "id": "C08",
+    "text": "请你提交名单。",
+    "actions": [],
+    "cc": true
+  },
+  {
+    "id": "C08-点名",
+    "text": "杨工，请复核数量。",
+    "actions": ["复核数量"],
+    "cc": true,
+    "accountId": "163"
+  },
+  {
+    "id": "C09–10",
+    "text": "B2 地下室 R4 仅供复核，尚未获准施工，现场继续按 R3 施工。\n请确认收到 R4。\n请验收。",
+    "actions": ["确认收到 R4", "人工确认验收"],
+    "sent": ["已收到 R4，周五前反馈复核意见。"],
+    "promises": ["反馈复核意见"],
+    "done": ["确认收到 R4"]
+  },
+  {
+    "id": "C12",
+    "text": "待业主确认，预计周五完工。请审批。请整改。",
+    "actions": ["人工确认审批", "人工确认整改"],
+    "sent": ["已批准，保证周五完成。"]
+  },
+  {
+    "id": "C13-知悉",
+    "text": "请各部门知悉。",
+    "actions": [],
+    "accountId": "163"
+  },
+  {
+    "id": "C13-提交",
+    "text": "请你周四前提交名单。",
+    "actions": ["提交名单"],
+    "zone": "Asia/Shanghai",
+    "accountId": "163"
+  },
+  {
+    "id": "C14",
+    "text": "请在 2026-12-23 15:00 Europe/Paris 前评审。周五上线计划。请在 12 月 24 日提交清单。",
+    "actions": ["完成评审", "提交清单"]
+  },
+  {
+    "id": "转述",
+    "text": "已处理。\n> 请复核数量。",
+    "actions": []
+  },
+  {
+    "id": "委托他人",
+    "text": "请委托王工负责提交名单。",
+    "actions": []
+  },
+  {
+    "id": "待确定",
+    "text": "如果有空，能否请你复核数量。",
+    "actions": [],
+    "review": ["复核数量"]
+  },
+  {
+    "id": "非承诺",
+    "text": "会议记录已归档。",
+    "actions": [],
+    "sent": ["我不会处理。", "如果需要，我会协助跟进。", "请您发送图纸。", "自动回复，明天发修正版。"]
+  },
+  {
+    "id": "本人承诺",
+    "text": "项目资料清单见上封邮件。",
+    "actions": [],
+    "sent": ["我会提供图纸。"],
+    "promises": ["我会提供图纸"],
+    "accountId": "163"
+  }
+]

@@ -1,0 +1,16 @@
+行业	语言	判定	来信	任务（= 表示原句）	已发	承诺	时间原文	完成证据对应任务
+工程	zh	任务	请提供沉降观测点平面图	=	我将补充观测原始值	我将补充观测原始值
+行政	zh	任务	请帮忙登记临时出入证	=
+物流	en	任务	Please confirm the customs office at destination	=
+财务	fr	任务	Merci de confirmer la période de facturation	=
+行政	fr	任务	Merci de confirmer le nom du responsable	=
+工程	en	任务	Please review the dam inspection notes	=
+物流	zh	任务	请核对冷库实际库存	=
+财务	zh	任务	本期保函有变动。请审批。	人工确认审批
+行政	zh	待确认	如果需要住宿，请提交名单。	提交名单
+工程	zh	承诺	隧道掌子面已拍照。		我会编写地质记录	我会编写地质记录
+物流	en	承诺	We have a spare container		I will contact the carrier	I will contact the carrier
+财务	zh	无行动	发票已红冲，无须进一步处理。
+通知	fr	无行动	Votre place est réservée
+工程	en	无行动	The building permit is pending
+行政	zh	无行动	公司年会照片已存档。		我不会公开照片。

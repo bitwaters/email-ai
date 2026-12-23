@@ -1,0 +1,232 @@
+.lookup {
+  position: relative;
+}
+.find-menu {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: calc(100% + 7px);
+  width: max(100%, 310px);
+  padding: 10px;
+  background: white;
+  box-shadow: 0 6px 24px #17130e21;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-height: 60vh;
+  overflow: auto;
+}
+.find-menu > button,
+.find-menu > div {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+  text-align: left;
+  align-items: center;
+}
+.find-menu button:hover,
+.search-tools button:hover {
+  background: #f4f4f2;
+}
+.find-menu button {
+  border-radius: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.find-menu > div button:first-child {
+  flex: 1;
+}
+.find-menu small,
+.find-menu span {
+  display: block;
+  font-size: 12px;
+  color: #656360;
+}
+.find-menu strong {
+  font-weight: 500;
+  color: #292927;
+}
+.find-menu p {
+  padding: 7px;
+}
+.snippet mark,
+.find-menu mark,
+.match-key {
+  background: #ffedac;
+  color: inherit;
+  border-radius: 2px;
+}
+.search-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search-tools button {
+  padding: 3px 0;
+  border-radius: 4px;
+}
+.search-options details {
+  max-height: 32vh;
+  overflow: auto;
+  padding-top: 7px;
+}
+.search-options summary {
+  cursor: pointer;
+}
+.search-fields {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 1fr 1fr;
+  padding: 8px 1px;
+}
+.search-fields input:not([type='checkbox']),
+.search-fields select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 4px;
+  background: white;
+}
+.search-fields label {
+  min-width: 0;
+}
+.search-page {
+  display: flex;
+  justify-content: space-evenly;
+  font-size: 13px;
+  padding: 9px;
+}
+
+.find-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 1px solid var(--line);
+  width: min(580px, 90vw);
+  max-height: 84vh;
+  padding: 26px;
+  overflow: auto;
+  color: #302f2b;
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 14px 60px #19181028;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.find-dialog::backdrop {
+  background: #26262036;
+}
+.find-dialog h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  margin-bottom: 6px;
+}
+.find-dialog .exit {
+  float: right;
+  margin-top: 0;
+}
+.find-dialog p {
+  padding: 5px 0 10px;
+  overflow-wrap: anywhere;
+}
+.find-dialog :is(input:not([type='checkbox']), select) {
+  padding: 6px 8px;
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: #282621;
+  background: white;
+}
+.vector-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 9px 0 16px;
+}
+.find-dialog footer {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.find-dialog footer button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin: 0;
+}
+.find-dialog footer .primary {
+  color: white;
+  background: #176cb4;
+  border-color: #176cb4;
+}
+.estimate {
+  background: #f5f6f5;
+  border-radius: 9px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.find-dialog .estimate button,
+.find-dialog li button {
+  display: block;
+  text-align: left;
+  margin: 0;
+  padding: 4px 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.find-dialog li button {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 6px;
+  color: inherit;
+}
+.find-dialog li button:hover,
+.find-dialog .estimate button:hover {
+  background: #edf4fc;
+}
+.find-dialog small,
+.find-dialog strong,
+.pick-mails label {
+  display: block;
+}
+.find-dialog small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.pick-mails {
+  max-height: 200px;
+  overflow: auto;
+  padding: 10px 0;
+}
+.find-dialog input[type='checkbox'] {
+  margin-right: 7px;
+}
+.search-origin {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #f7f7f5;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.search-origin button {
+  margin: 5px 10px 0 0;
+  color: #145f9c;
+}
+.search-origin small {
+  display: block;
+  color: var(--muted);
+}
+.search-options > .search-tools {
+  display: inline-flex;
+  margin-right: 12px;
+}
+.search-options > .search-tools button {
+  font-size: 12px;
+}

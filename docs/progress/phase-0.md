@@ -1,0 +1,73 @@
+# 阶段 0　技术验证
+
+以 V1.4 第 08 章推进。首项 T0-01 建立最小桌面工程，空白用户目录验证版本显示，启动、类型、测试及打包都须可重复。只使用合成数据。Windows、macOS 安装与数据链统一由 T0-07 实测。
+
+## 构建与证据
+
+2026-12-22 · Relay 0.1.0 · Debian 13 x64（X11）· Node 24.22.3 · npm 11.19.1 · Electron 45.8.2。使用锁文件 `npm ci` 后运行 `npm run typecheck`、`npm test`、`npm run pack`。运行打包回归时令 `RELAY_TEST_BINARY` 指向生成的可执行文件绝对路径，再执行 `node --test tests/*.test.mjs`。测试使用一次性目录，退出后清理，回退时退出验证程序并保留原用户数据。
+
+- T0-01 通过。`tests/desktop.test.mjs` 在空目录核对窗口、实际启动版本 v0.1.0、上下文隔离与渲染器沙箱。源码构建与 Linux 解包程序均通过。云端受限命令环境无法创建 Chromium 用户命名空间，改在支持该能力的执行环境复测通过。0.1 仍需双平台原生安装验收。
+- T0-02 通过。`tests/desktop.test.mjs` 核对主窗口经 preload、Main、单个 utilityProcess 读回 notice-0412。另一个同 URL 窗口、跨账号、越域 ID、未知字段和非法输入均被拒。只暴露业务方法，使用严格 DTO 校验出入参。验证用例不代表已接入真实邮件。
+- T0-03 通过。`tests/storage.test.mjs` 直接启动两个独立 Electron 进程（Playwright 的启动器会模拟钥匙串）。在隔离的 D-Bus 会话使用 GNOME Keyring 48.0、gnome_libsecret 和 safeStorage，通过私有端口将密钥交给后台。better-sqlite3 13.2.0 + SQLCipher 4.20.0 community + SQLite 3.54.1，OpenSSL 3.5.7。每次打开验证加密、外键、JSON、版本 1 和完整性，合成信 notice-0412 的随机正文摘要重开一致，磁盘无 SQLite 明文头。仅验证专用目录，普通启动不写入合成邮件。
+- T0-04 通过。`tests/storage.test.mjs` → `src/worker/storage/search.ts`。独立加密 search.db 使用 Intl.Segmenter（zh-CN、word）和 FTS5 unicode61，写入与查询使用相同规范化。发票、INV-2026-0412 在重启前后均找到 notice-0412。跨账号和缺失前导零的 INV-2026-412 不命中。
+- T0-05 通过。Linux x64 的 sqlite-vec 0.1.9 由锁文件固定，构建时固定扩展摘要。`tests/storage.test.mjs` 复跑 1024 维合成向量，首次及重开均返回相同来源 ID，距离 0。隔离 vector.db 后通道关闭、加密全文查询仍成功，未创建替代库。其他平台待实测。
+- T0-06 通过。`tests/storage.test.mjs` 覆盖 AES-256-GCM 合成签收单流式写入、校验、同目录原子发布、提交引用及读回。分别移走密钥、替换为另一套系统封装密钥、模拟系统拒绝、强制 basic_text，应用拒绝打开，三库和附件逐字节不变。截断附件验证失败，放回原件后同案复测成功。
+- T0-07 受阻，0.1a–d 未确认。`.github/workflows/phase-0.yml` 仅配置手动运行，未推送或触发。Linux x64 解包程序通过空目录启动、隔离、加密库重开、检索、附件及异常密钥回归。需在 Windows x64、macOS arm64/x64 的原生 CI 和本机分别构建安装，并用 `RELAY_TEST_BINARY` 指向安装的 Relay.exe 或 Relay.app/Contents/MacOS/Relay，运行 `node --test tests/*.test.mjs` 核对原生依赖与重启结果。不得以 Linux 结果确认 0.1。
+- T0-08、0.2a–d、0.2 通过。`node --test tests/storage.test.mjs` 使用随机 32 位十六进制合成标记，UTF-8、UTF-16LE 正对照均能检出。实扫核心库、全文库、向量库各 1、写入中的 WAL 各 1、附件发布前临时对象 1、正式对象 1、测试诊断导出 1 和测试用户目录其他缓存等 6 个文件、进程错误输出，明文命中均为 0。SQL 临时排序限内存。仅覆盖已实现区域，附件预览缓存及正式诊断包实现后另测。密钥异常与原库比对见 T0-06。
+- T0-09 通过。`tests/desktop.test.mjs` 在后台已领取读取任务时发起重复读取，强制终止该进程。实测事件为实例 1 领取一次 → 退出 → 实例 2 领取一次。界面出现中断提示，点击“重新连接”后重新读到原信。应用进程统计为 1 → 0 → 1。仅限只读任务，不重放写入。
+- T0-10、0.4a–c、0.4 通过（C20 阶段 0 范围）。`node --test tests/recovery.test.mjs` 使用真实 SQLCipher 在线导出，固定读快照后在另一连接提交 12 次写入，原库最终版本 15、恢复版本 2。独立 Node 进程使用空目录，自动选取合成包，独立随机恢复凭据经 stdin 输入，无原钥匙串或邮箱登录。阻断并统计 TCP 连接，尝试 0 次。核对正文、草稿、记忆、签收单字节和关联。错误凭据、损坏附件不发布，已有恢复结果保持不变。仅为存储链路实测，系统文件对话框、跨系统迁移和 C20 后续业务留到对应阶段。
+- 兼容记录（T0-10，P1 已修复）。首次附加未创建的目标报 SQLITE_CANTOPEN。核对 better-sqlite3 13.2.0 的 database.cpp 打开标志、SQLCipher 4.20.0 的 sqlite3.c 中 attachFunc 与 sqlcipher_exportFunc，以及 electron-better-sqlite3-sqlcipher 0.5.0 的 exportEncryptedCopy 实现。ATTACH 继承打开标志。先建独立密文目标，再以 fileMustExist 重新打开并附加来源，调用双参数 sqlcipher_export，复测原案及磁盘、权限、进程用例 7/7 通过。
+- T0-11、0.3a 通过。`node --test tests/submission.test.mjs` 用 127.0.0.1 临时端口、合成收件箱、固定时钟测试。Node 24.22.3、Nodemailer 11.1.0 非池化，SMTP 正常与丢失 DATA 终答各连接 1、DATA 1、服务接受 1。Graph 替身使用 Node http.request 独立连接，无 SDK、中间件、重定向或重试。202 与接受后 504 各 POST 1、接受 1。两类故障均返回 unknown。仅说明当前本地通道。实发前须核对实际协议、运行时和同一发送实现的提交次数，不得拿替身当授权。
+- T0-12 受阻。本人选定 Gmail 为常用服务，163 为第二服务。`tests/connection.test.mjs` 用本地 TLS 替身测试 ImapFlow 2.15.1 的 Gmail XOAUTH2 与 163 IMAP ID、EXAMINE、只读 UID、SMTP verify、凭据失效与重新连接，无 MAIL/RCPT/DATA。真实 Gmail 尚缺桌面 OAuth 客户端和本人授权，且未获自有试投地址及单封试投许可。0.3b 未测，恢复时先复核实际通道 0.3a，再核对服务接受和实收。
+- T0-13 受阻。`tests/oauth.test.mjs` 使用 oauth4webapi 3.8.9、本机随机回环端口与替身，拒绝错误、重复或重放 state，验证 S256 PKCE、刷新、撤销和撤销后失效。未打开真实授权页面，未复用任何已登录账号。Gmail 需要本人在系统浏览器完成桌面客户端授权。163 需要本人开启 IMAP/SMTP 并在受控本机使用客户端授权码。两者均须补测真实授权、失效及重连。0.3c 未勾选，其他服务未实测。
+
+## 回归
+
+- 首轮并发构建和测试时，DOM 已有版本号，但主窗口尚未收到显示事件，出现一次 `visible: false`（P2，测试时序）。保留可见性和全部沙箱断言，在断言前限时等待窗口 show 事件。已复测开发服务器窗口、源码构建和 Linux 解包程序。
+- `npm ci` 在全新目录重建原生模块，`npm run typecheck`、`npm run build` 通过。`npm test` 13/13，使用 `RELAY_TEST_BINARY` 的混合回归 13/13。其中桌面和安全存储使用 Electron 程序，快照、收发及 OAuth 验证使用独立 Node 进程与替身。`npm audit --omit=dev` 未报告生产依赖漏洞。原生编译有第三方 C++ 分支贯穿警告，构建工具链仍含间接依赖的弃用提示。
+
+- 全新目录按同一锁文件重建后回归 13/13。`npm run dist` 生成 Linux x64 ZIP，解压到另一空目录，`app.asar` 逐字节一致。设置 `RELAY_TEST_BINARY` 后执行 `node --test tests/desktop.test.mjs tests/storage.test.mjs`，6/6 通过。包内只包含自编译的 better_sqlite3.node 和已核验的 vec0.so 两种原生扩展。未运行 Windows、macOS 工作流。
+
+### 阶段 0 复核
+
+- T0-07 补充安装证据。`tests/storage.test.mjs` 直接核验运行平台、进程架构、打包状态、Electron 与实际加载的 SQLite、SQLCipher、sqlite-vec 版本，分别记录首次与重启的全文、精确及向量来源。日志只保留合成 ID、摘要和技术字段。工作流中检查 macOS 模块的构建机路径依赖与 Windows 包内 OpenSSL，Windows 安装验证进程排除构建机的 PATH。Linux x64 本机重开及停用向量复测通过。双平台工作流未执行，0.1 状态不变。
+- T0-12、0.3a 补测。`tests/channel.test.mjs` 在 Electron 45.8.2 的 utilityProcess（内置 Node 24.24.0）运行，和构建机 Node 24.22.3 的测试分开记录。仅连接回环替身，用 Nodemailer 11.1.0 与 ImapFlow 2.15.1 进行 TLS、XOAUTH2、单次 SMTP 投递和只读 IMAP 核对。五案各 MAIL 1、RCPT 1、DATA 1、接受 1。正常有实收、丢终答有实收、丢终答无结果、丢终答多结果、正常但 ID 不符分别返回 accepted/received、unknown/received、unknown/absent、unknown/multiple、accepted/unverified。Graph 替身接受后 504，POST 1、接受 1、unknown。无真实投递，0.3b 仍未测。
+- T0-13 补测。`tests/connection.test.mjs` 验证 Gmail 与 163 遇到不可信证书时，替身未收到任何协议命令。`tests/oauth.test.mjs` 模拟拒绝授权和重复 code，令牌请求 0 次，回环端口关闭。0.3c 仍需真实授权记录。
+- 本轮回归通过 `npm run typecheck`、`npm test`（17/17）、`npm run pack`。将 Linux x64 解包目录封为 ZIP 后在另一空目录解压，设置 `RELAY_TEST_BINARY` 指向解压出的 relay-mail，`node --test tests/*.test.mjs` 17/17。窗口、存储和通道测试使用指定 Electron 程序，其他用例为 Node 进程。本轮尚无可靠的 Windows、macOS 或真实邮箱证据，任务和验收勾选未变。
+
+## T0-07 原生安装复测 · Relay 0.8.0
+
+2026-12-23（执行机 UTC）。范围为第 07 章 0.1a–d，前置 T0-04、T0-06 已完成。0.1 未另列第 06 章场景。只用合成邮件 `notice-0412`、附件和 1024 维合成向量。本次不做真实收发、模型调用、升级试用或版本发布。
+
+| 原生目标 | 安装包 | GitHub Actions | 本机 |
+|---|---|---|---|
+| Windows x64 | NSIS EXE | windows-2025 待运行 | 待在干净测试用户下安装 |
+| macOS arm64 | DMG | macos-15 待运行 | 待在 Apple Silicon 原生环境安装 |
+| macOS x64 | DMG | macos-15-intel 待运行 | 待在 Intel Mac 安装 |
+
+**复现。** 在每台干净的测试机用同一份源码、Node 24.22.3 和 npm 11.19.1。仅使用一次性测试用户，Windows 静默安装会写入该用户的卸载信息。不要在已有 Relay 数据或已安装正式程序的账号上运行。
+
+- Windows 需要 Visual Studio C++ 构建工具、Python 和 vcpkg。PowerShell 先执行 `vcpkg install openssl:x64-windows`，将 `$env:OPENSSL_ROOT_DIR` 设为 vcpkg 的 `installed\x64-windows` 绝对路径，把其 `bin` 放在 PATH 首位，再设置 `$env:CSC_IDENTITY_AUTO_DISCOVERY="false"`。
+- macOS 需要 Xcode 命令行工具、Python、Homebrew 和 `brew install openssl@3`。运行 `export CSC_IDENTITY_AUTO_DISCOVERY=false`，使用本机架构的 Node 和可用的系统钥匙串。不要用 Rosetta、模拟钥匙串或关闭沙箱来填补证据。
+- 依次执行 `npm ci`、`npm run typecheck`、`node docs/v1.4/checklist.mjs --check-docs`、`npm run dist`。最后按平台运行 `npm run verify:native -- win32-x64 --full`、`npm run verify:native -- darwin-arm64 --full` 或 `npm run verify:native -- darwin-x64 --full`。CI 对同版提交手动触发 `.github/workflows/phase-0.yml`，三组独立运行。
+
+**判定和证据。** `scripts/verify-native.mjs` 核对平台，安装到全新临时目录。Windows 从 EXE 安装并验证随包的 OpenSSL 3 DLL，存储探针启动时去掉构建机 PATH。macOS 只读挂载 DMG 并复制应用，检查模块没有依赖构建机的非系统动态库。逐项比对已安装的 app.asar 与 out，校验解包的原生模块与向量扩展。保留每次的 `release/verification-*.json`、安装包哈希、运行结果和对应 CI 运行编号。CI 仅归档脱敏 JSON，保留 14 天。
+
+- 0.1a 由 `tests/desktop.test.mjs` 核验空目录、窗口版本、已打包状态和沙箱。0.1b 由 `src/worker/storage/database.ts` 在每次打开核心、全文及向量库时检查加密、外键与 JSON 函数，任一检查失败就拒绝该连接。原生模块以 app.asar.unpacked 形式随包交付。
+- 0.1c、0.1d 由 `tests/storage.test.mjs` 在首次写入、退出重开、移走向量库、放回再开四次进程间核对同一摘要及全文、精确查询来源。向量正常时距离为 0，移走时向量结果为空且全文可查。缺少扩展或恢复失败保留验收缺口。安装专项通过后再跑其余回归，记录中的 `regression` 仅在其余测试全部成功后写成 `passed`。
+- 回退时先退出程序，Windows 通过测试用户的卸载入口移除本次应用，macOS 移除本次临时副本。保留脱敏证据并回收一次性环境，不触碰原用户资料。
+
+**本轮证据。** `Relay-0.8.0-T0-07-evidence.zip` 仅含下列 Linux 对照和静态检查，无 Windows 或 macOS 已安装结论。
+
+- `linux-control.json` 和 `regression.json`。Debian 13 x64、Electron 45.8.2、临时 GNOME 密钥环。执行 `npm run dist` 和 `npm run verify:native -- linux-x64 --full`。新 ZIP 的 SHA-256 为 `cb5b54f503c866a3f2cdf9df87f73886f777f91ddc66ebaabfbb6b07c45c23d7`。最终单轮 210/210，未跳过。桌面和存储 6/6，工作台 1/1，其余 203/203。其余回归包括 Node 及本地替身测试。四次均命中同一封合成邮件，向量结果依次为距离 0、0、不可用、0。SQLite 3.54.1、SQLCipher 4.20.0、sqlite-vec 0.1.9。
+- 干净目录 `npm ci --prefer-offline --no-audit` 重建原生模块并通过 `npm run typecheck`。首次下载 Electron 失败，按 npm 包中 checksums.json 验证缓存 ZIP 后设置 `electron_config_cache` 重试 `npm run build`，16 个文件与已打包内容一致。单独改变构建内容或保留旧文件时校验均拒绝。Linux 指定三种其他目标也全部拒绝。
+- `platforms-static.json`。按目标分别执行 `npm ci --ignore-scripts --os=目标系统 --cpu=架构`，每组 6 个平台依赖版本匹配锁文件。核对 sqlite-vec 的 npm 完整性、二进制架构及依赖。Git 启用自动换行转换的独立检出中，锁文件和 4 份固定样本哈希一致。使用 actionlint 1.7.12 检查工作流通过。以上均不替代原生编译、系统密钥存储或安装验证。
+
+**失败记录和修正。** 同一组用例多次运行，按单轮计数。首轮 Linux 回归 210/210。以下两轮均为 209/210，已按失败留存，不能把两轮结果相加。
+
+- `linux-workspace-failure.json`。1.7b 调整侧栏后等待显示值和保存值一致超过 10 秒，未获得当时的焦点与指针事件，原因未定。为避免其他窗口干扰，`scripts/regression.mjs` 单独执行工作台，再执行其他回归。保留拖动像素、持久化、重启和超时要求，失败时记录焦点和两个宽度值。隔离后原用例通过。
+- `linux-memory-failure.json`。3A 在“使用范围已更新”出现后仍读到旧的写作风格开关值，独立桌面复现。原界面写入后先提示成功再异步读回设置。已在 `src/renderer/src/ai.tsx` 清除上一次提示，读回成功后同时更新开关和提示，读回失败显示错误。未放宽 `tests/ai-ui.test.mjs` 的断言。原用例在源码构建和重新打包的程序中分别通过。此项只用模拟模型，不作为真实服务证据。
+
+## 交接
+
+第 08 章完成 T0-01 至 T0-06、T0-08 至 T0-11。第 07 章确认 0.2、0.3a 和 0.4。G0 未通过。下一项仍为 T0-07，0.1a–d 保持未勾选。当前执行机仅有 Linux，关联的 GitHub 仓库为空且公开，首次上传源码须先确认公开范围。原生 CI 和本机验证完成后再推进 T0-12、T0-13，分别补 0.3b、0.3c。Gmail 为常用邮箱，163 为第二服务。试投须另行确认自有测试账号、收件地址和发送许可。没有真实登录、试投、公开发布或改动真实用户数据。

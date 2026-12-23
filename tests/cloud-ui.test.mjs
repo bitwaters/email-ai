@@ -1,0 +1,27 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { writeApp } from './write-app.mjs'
+test('T2-05 模拟云草稿手动、按账号自动、离线和恢复', async (t) => {
+  const { page: p, click } = await writeApp(t)
+  await click('新建邮件')
+  const subject = p.getByLabel('主题', { exact: true })
+  const status = p.locator('.remote-draft summary')
+  await subject.fill('预算')
+  await click('保存草稿')
+  await p.getByText('已保存 · v1').waitFor()
+  assert.match(await status.innerText(), /仅本机/)
+  await status.click()
+  await click('同步到模拟云')
+  await status.filter({ hasText: '已同步模拟云' }).waitFor()
+  const auto = p.getByLabel('此邮箱自动同步后续修改')
+  await auto.click()
+  await p.locator('.remote-draft input:enabled:checked').waitFor()
+  await p.context().setOffline(true)
+  await subject.fill('预算 V2')
+  await click('保存草稿')
+  await status.filter({ hasText: '待联网同步' }).waitFor()
+  await p.context().setOffline(false)
+  await status.filter({ hasText: '已同步模拟云' }).waitFor()
+  await auto.click()
+  await p.locator('.remote-draft input:enabled:not(:checked)').waitFor()
+})

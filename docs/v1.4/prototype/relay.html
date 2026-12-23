@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>往来 · Relay　工作台交互样稿</title>
+<style>
+:root{--bg:#f6f5f4;--ink:#171716;--gray:#615d59;--rule:#e6e6e6;--blue:#0075de;--current:#005bab;--shade:0 1px 3px #00000008,0 4px 16px #00000005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,-apple-system,Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink)}button,input,a{font:inherit;color:inherit}button,a{border:none;text-decoration:none;cursor:pointer;background:none;border-radius:6px;padding:6px 9px;text-align:left}button:hover,a:hover{background:#0000000a}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}
+.row,.apart,.tool,.flex,header{display:flex;gap:9px;align-items:center}.apart{justify-content:space-between}.flex{flex-wrap:wrap}.muted,small{color:var(--gray);font-size:13px}svg{vertical-align:middle;flex:none}.row>span,.row>div{min-width:0}.gap{flex:1}.ellipsis{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.line{height:18px;width:1px;background:var(--rule);margin:0 6px}
+h1,h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:-.35px}h3{font-size:16px;letter-spacing:-.16px}header{height:52px;background:#fff;border-bottom:1px solid var(--rule);padding:0 17px}header b{font-size:19px;letter-spacing:-.35px}#find{width:275px;border:1px solid #ddd;color:var(--gray);font-size:13px;border-radius:5px;padding:5px 10px}#find small{font-size:12px}
+main{display:grid;grid-template-columns:214px 328px minmax(0,1fr);height:calc(100dvh - 52px)}
+aside,#list,#page{min-width:0;min-height:0;overflow:auto}aside{display:flex;flex-direction:column;padding:14px 12px 10px;border-right:1px solid var(--rule)}nav{flex:1}aside button,aside a{width:100%;display:flex;align-items:center;gap:9px;padding:8px 11px;margin:2px 0;color:#363431;border-radius:5px}aside .new{width:max-content;background:#111;color:white;border-radius:22px;padding:8px 17px;margin:0 0 15px}.new:hover{background:#333}.selected{background:white!important;color:var(--current);box-shadow:var(--shade),inset 3px 0 var(--blue)}.group{font-size:13px;color:var(--gray);padding:20px 10px 5px}i{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--c);flex:none}#list{border-right:1px solid var(--rule);padding:0 10px 12px}.listhead{padding:17px 10px 12px;position:sticky;top:0;background:var(--bg);z-index:1}.listhead strong{font-size:15px}.letter{display:block;width:100%;border:1px solid transparent;border-left:3px solid transparent;position:relative;padding:12px 11px;margin-bottom:4px}.letter.open{background:white;box-shadow:var(--shade);border-color:var(--rule);border-left-color:var(--blue)}.subject{margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.46}.letter.unread .subject,.unread .sender{font-weight:700}.letter.unread:before{content:"";position:absolute;left:1px;top:20px;background:var(--blue);width:6px;height:6px;border-radius:50%}small{font-weight:400;white-space:nowrap}.tag{font-size:11px;border:1px solid #deddda;padding:0 4px;border-radius:4px}.warn{color:#994300}
+#page{padding:16px 18px 26px}.content{max-width:868px;margin:auto}.card,.tool{background:#fff;border:1px solid var(--rule);box-shadow:var(--shade);border-radius:12px;padding:19px 22px;margin-bottom:13px}.hero{background:#213183;color:white;padding:21px 23px;border-radius:12px;margin-bottom:14px;gap:14px}.hero h1{font-size:23px;letter-spacing:-.4px;margin:0 0 6px}.hero button{flex:none}.primary{background:var(--blue);border-radius:24px;color:white;padding:7px 18px}.primary:hover{background:var(--current)}.task{display:flex;align-items:flex-start;gap:8px;padding:12px 0;border-bottom:1px solid #efeeed}.task:last-child{border:0;padding-bottom:2px}.task button{flex:1;min-width:0;padding:0 3px}.task small{display:block;margin-top:2px}.task input{accent-color:var(--blue);margin:4px 0 0;width:16px;height:16px;flex:none}.task.done button{color:#777;text-decoration:line-through}.task .side{font-size:13px;white-space:nowrap;align-self:center}summary{cursor:pointer;color:var(--gray);padding:6px 2px}.tool{position:sticky;top:0;z-index:2;gap:5px;padding:9px 12px;flex-wrap:wrap;font-size:14px}.tool button{padding:5px 7px}.note{background:var(--bg);padding:10px 13px;border-radius:8px;margin:12px 0}.note .task{padding:5px 0;align-items:baseline}.note input{align-self:center}.file{padding:5px 9px;border:1px solid var(--rule);border-radius:6px;font-size:13px;overflow-wrap:anywhere}.body p{white-space:pre-line;font-size:16px;line-height:1.62;margin:17px 0 6px}.body .translation{background:var(--bg);border-radius:7px;font-size:15px;color:var(--gray);padding:7px 12px;margin-top:3px}.mode{display:flex;align-items:center;background:#eeedeb;padding:2px;border-radius:7px;gap:2px}.mode button{font-size:13px;padding:3px 9px;white-space:nowrap}.mode .on{background:white;color:var(--current);box-shadow:0 1px 3px #0001}.foot{font-size:12px;color:var(--gray);padding:8px 2px}
+dialog{width:min(620px,95vw);border:1px solid #ddd;border-radius:16px;color:var(--ink);padding:20px;box-shadow:0 18px 65px #0002}dialog::backdrop{background:#14151733}dialog input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:5px;margin:14px 0}dialog #hits{max-height:55vh;overflow:auto}dialog #hits button{display:block;width:100%}#settings{display:grid;grid-template-columns:140px 1fr;margin-top:18px;gap:12px}#settings button{width:100%}#settings p{margin:12px 0}.lost{padding:30px 10px;color:var(--gray)}#undoBar{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:white;box-shadow:0 4px 25px #0002;border:1px solid #ddd;padding:8px 15px;border-radius:12px;z-index:4}#undoBar button{color:var(--current)}main.fold{grid-template-columns:0 328px minmax(0,1fr)}main.fold aside{visibility:hidden}
+@media(min-width:1071px){main.fold aside{display:none}main.fold{grid-template-columns:328px minmax(0,1fr)}}
+@media(max-width:1170px){main{grid-template-columns:204px 300px minmax(0,1fr)}#page{padding:12px}.card{padding:17px}.hero{padding:17px}.letter{padding:11px}.tool{gap:2px}}
+@media(max-width:1070px){main,main.fold{grid-template-columns:295px minmax(0,1fr)}aside{display:none}main.peek aside{display:flex;position:fixed;background:var(--bg);width:220px;top:52px;bottom:0;z-index:5;box-shadow:var(--shade);visibility:visible}}
+@media(max-width:860px){main,main.fold{display:block}#list,#page{height:100%}main:not(.listing) #list,main.listing #page{display:none}#find{width:auto}.wide{display:none}#openList{display:inline-block!important}.hero{flex-wrap:wrap}.mode button{padding:3px 5px}.tool{font-size:13px}.card{padding:15px}#page{padding:10px}.task{flex-wrap:wrap}.task button{flex-basis:60%}}
+</style></head><body>
+<header><button id="fold" aria-label="侧栏"></button><b>往来 Relay</b><span class="line wide"></span><span class="muted wide" id="crumb"></span><span class="gap"></span><button id="openList" style="display:none">列表</button><button class="apart" id="find"><span>搜索邮件和附件</span><small class="wide">Ctrl K</small></button><small class="wide">离线样稿</small></header>
+<main><aside><nav id="nav"></nav><button id="prefs">设置与规则</button></aside><div id="list"></div><div id="page"></div></main>
+<dialog><div class="apart"><h3 id="dh"></h3><button id="close">关闭</button></div><div id="modal"></div></dialog>
+<div id="undoBar" hidden role="status">事项状态已更新 <button id="undo">撤销</button></div>
+<script>
+const letters=[{"id":1,"sender":"Jean-Pierre Moreau","address":"jp.moreau@maison.example","account":"腾讯企业邮","time":"10:24","lang":"FR","subject":"RE: Facture n°2026-0412 — Confirmation de remise et délai d’expédition","paras":[["Bonjour Yang,","你好 Yang，"],["Suite à notre échange téléphonique d’hier, notre service comptable a relevé une petite incohérence sur la facture n°2026-0412 : la remise commerciale de 8% n’apparaît pas clairement sur le montant TTC.","关于昨天电话沟通的内容，我们财务部门发现 2026-0412 号发票存在一处出入：8% 的商业折扣在含税总额（TTC）上没有清晰列明。"],["Pourriez-vous nous transmettre la version corrigée avant ce vendredi afin que nous puissions débloquer le virement bancaire cette semaine ? Par ailleurs, confirmez-vous toujours l’expédition du premier lot (200 cartons) pour mercredi prochain ?","请问能否在本周五前将修正版发给我们，以便本周放行银行汇款？另外，第一批 200 箱货物是否仍确认在下周三发出？"],["Bien cordialement,\nJean-Pierre Moreau — Directeur des Achats","顺颂商祺，\nJean-Pierre Moreau — 采购总监"]],"files":["Facture_2026-0412_Draft.pdf","PackingList_Batch1.xlsx"],"title":"412 号发票修正与 8% 含税折扣","self":["yang@company.example"],"to":["yang@company.example"],"cc":["finance@maison.example"]},{"id":2,"sender":"DHL Express Customs","address":"clearance@courier.example","account":"Gmail","time":"09:15","lang":"EN","subject":"ACTION REQUIRED: Customs Clearance Hold — AWB 8829104 (CDG Paris)","paras":[["Dear Customer,","尊敬的客户，"],["Your shipment under Air Waybill 8829104 has arrived at Paris CDG gateway and is currently held by French Customs due to a missing consignee EORI number and unsigned commercial invoice.","您的运单 8829104 货物已抵达巴黎戴高乐机场口岸，目前因缺少收件人 EORI 税号及未签章商业发票而被法国海关暂扣。"],["Please submit the required documents within 48 hours to avoid storage charges (€35/day) or automatic return to origin.","请在 48 小时内提交所需文件，以避免产生每日 35 欧元的仓储费或自动退运。"]],"files":["AWB_8829104_HoldNotice.pdf"],"title":"运单 8829104 清关所需资料","self":["yang@gmail.example"],"to":["yang@gmail.example"],"cc":[]},{"id":3,"sender":"Claire Dubois","address":"claire@atelier.example","account":"Outlook","time":"3天前","lang":"FR","subject":"Demande de devis CIF Marseille — Échantillons collection printemps","paras":[["Bonjour Yang,","你好 Yang，"],["Nous préparons actuellement nos commandes pour la collection de printemps. Pourriez-vous nous communiquer votre meilleur tarif en CIF Marseille pour une quantité de 500 pièces selon la fiche technique ci-jointe ?","我们正在筹备春季系列订单。请问能否参照附件规格书，按 500 件提供 CIF 马赛港最优报价？"],["Merci également de nous indiquer si les 3 échantillons couleur peuvent être expédiés la semaine prochaine.","另外也请告知 3 件色卡样品下周是否可以寄出。"]],"files":["Spring_Spec_Sheet_FR.pdf"],"title":"500 件报价及 3 件色卡寄送时间","self":["yang@outlook.example"],"to":["yang@outlook.example"],"cc":[]},{"id":4,"sender":"王敏","address":"wangmin@company.example","account":"腾讯企业邮","time":"昨天 16:40","lang":"ZH","subject":"关于12月欧元结汇水单核对及巴黎客户尾款进度","paras":[["Yang 你好，12月前两笔欧元结汇水单已经入账核对完成，目前还差巴黎 Maison Lumière 的 412 号发票尾款，麻烦确认一下对方预计什么时候打款，方便月底做账。",""]],"files":[],"title":"确认 412 号发票预计付款日期","self":["yang@company.example"],"to":["yang@company.example"],"cc":[]},{"id":5,"sender":"Stripe Billing","address":"billing@host.example","account":"163 邮箱","time":"昨天 08:02","lang":"EN","subject":"Your December receipt from Cloud Hosting (#8941)","paras":[["Hello, this is a confirmation that your payment of $29.00 USD for December Cloud Hosting has been processed successfully. No action is required.","您好，这是一封扣款确认通知：您 12 月云主机服务费用 29.00 美元已扣款成功，无需其他操作。"]],"files":["Receipt-2894-8941.pdf"],"title":"Cloud Hosting 12 月收据 #8941","self":["yang@mail163.example"],"to":["yang@mail163.example"],"cc":[]},{"id":6,"sender":"林浩","address":"lin@company.example","account":"QQ 邮箱","time":"12月19日","lang":"ZH","subject":"关于巴黎批次加厚五层瓦楞纸箱打样确认","paras":[["李明你好，抄送 Yang：巴黎这批货用的加厚五层瓦楞纸箱已经打样测试完毕，抗压指标合格，预计周一上午送到你们深圳仓，请仓管注意签收。",""]],"files":[],"title":"加厚纸箱打样已完成","self":["yang@qq.example"],"to":["liming@qq.example"],"cc":["yang@qq.example"]}]
+const $=s=>document.querySelector(s),main=$('main'),page=$('#page'),list=$('#list'),dialog=$('dialog')
+const accounts={'163 邮箱':'#1aae39','腾讯企业邮':'#62aef0','Gmail':'#ff64c8','Outlook':'#2a9d99','QQ 邮箱':'#523410'}
+const tasks=[[1,'确认 8% 折扣按含税总额计算',''],[1,'发送 2026-0412 修正版发票','周五前'],[1,'确认首批 200 箱发货安排',''],[2,'核实清关渠道并补交 EORI 税号','48 小时内'],[2,'核实渠道后提交签章商业发票','48 小时内'],[3,'回复 500 件 CIF 马赛港报价','未指定期限'],[3,'确认 3 件色卡寄送时间',''],[4,'联系巴黎客户确认尾款预计付款日期','']].map(([id,text,when],i)=>({id,text,when,i,wait:false,done:false}))
+const mark=(path)=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+$('#fold').innerHTML=mark("M3 4h18v16H3zM9 4v16")
+$('#prefs').innerHTML=mark("M3 7h5m4 0h9M3 17h9m4 0h5M8 5h4v4H8zM12 15h4v4h-4z")+'设置与规则'
+const dot=a=>'<i style="--c:'+accounts[a]+'"></i>',byId=id=>letters.find(m=>m.id===id),file='writer-inline.html?case='
+let view='今日晨报',active=0,mode='双语',q='',tab='待我处理',undo,timeout,readTimer,oldTop=0,fromList=false
+const unread=new Set([2,3]),getTasks=id=>tasks.filter(t=>!id||t.id===id),bucket=t=>t.done?'已完成':t.wait?'等对方':'待我处理',take=k=>tasks.filter(t=>bucket(t)===k)
+function available(){
+ const r=[1,2,4,5,6,3].map(byId)
+ if(view==='搜索结果')return r.filter(m=>JSON.stringify(m).toLowerCase().includes(q.toLowerCase()))
+ if(view==='待办跟踪')return r.filter(m=>take(tab).some(t=>t.id===m.id))
+ return r.filter(m=>!accounts[view]||m.account===view)
+}
+function side(){
+ const count=v=>v?'<small>'+v+'</small>':''
+ const nav=(a,n)=>'<button data-view="'+a+'" class="'+(view===a?'selected':'')+'">'+(accounts[a]?dot(a):'')+a+'<span class="gap"></span>'+count(n)+'</button>'
+ $('#nav').innerHTML='<a class="new" href="'+file+'empty" target="_blank" rel="noopener">'+mark('m4 15 12-12 4 4L8 19l-5 1zM11 21h10')+'新建邮件</a>'+nav('今日晨报')+nav('待办跟踪',take('待我处理').length)+'<div class="group">收件箱</div>'+nav('全部邮箱',unread.size)+Object.keys(accounts).map(a=>nav(a,letters.filter(m=>m.account===a&&unread.has(m.id)).length)).join('')+'<details style="margin-top:14px"><summary style="padding-left:10px">分类</summary><button data-info="分类">分类设置</button></details><details><summary style="padding-left:10px">更多文件夹</summary><button data-info="已发送">已发送</button><button data-info="草稿箱">草稿箱</button><button data-info="发件箱">发件箱</button><button data-info="本地归档">本地归档</button><button data-info="回收站">回收站</button></details>'
+ $('#crumb').textContent=view
+}
+function rows(){
+ side()
+ const r=available()
+ list.innerHTML='<div class="apart listhead"><strong>'+(view==='今日晨报'?'最新邮件':view)+'</strong><small>'+(view==='今日晨报'?'全部邮箱':r.length+' 封')+'</small></div>'+r.map(m=>{
+ let a=getTasks(m.id).filter(t=>!t.done)
+ return '<button data-open="'+m.id+'" class="letter '+(active===m.id?'open ':'')+(unread.has(m.id)?'unread':'')+'"><div class="apart"><span class="sender ellipsis">'+m.sender+'</span><small>'+m.time+'</small></div><div class="subject">'+m.title+'</div><div class="apart muted"><span class="row">'+(a.length?(a[0].wait?'等对方':a[0].when.includes('逾期')?'<span class="warn">'+a[0].when+'</span>':'待处理'):m.id===6?'抄送知悉':'')+(m.lang==='ZH'?'':'<small class="tag">'+m.lang+'</small>')+'</span><span>'+dot(m.account)+' '+m.account+'</span></div></button>'
+ }).join('')+(r.length?'':'<div class="lost">没有匹配的示例邮件</div>')
+}
+function item(t,inline=false){
+ let m=byId(t.id)
+ return '<div class="task '+(t.done?'done':'')+'"><input type="checkbox" data-t="'+t.i+'" aria-label="'+t.text+'" '+(t.done?'checked':'')+'>'+(inline?'<span class="gap">'+t.text+'</span>':'<button data-open="'+t.id+'">'+t.text+'<small>'+m.sender+' · '+m.account+'</small></button>')+'<span class="side '+(t.when.includes('逾期')?'warn':'muted')+'">'+(t.done?'已完成':t.when)+'</span></div>'
+}
+function group(label,r){return '<div class="card"><div class="apart"><h3>'+label+'</h3><small>'+r.length+' 项</small></div>'+r.map(t=>item(t)).join('')+(r.length?'':'<p class="muted" style="margin-top:14px">目前没有这类事项</p>')+'</div>'}
+function digest(){
+ let a=take('待我处理').sort((x,y)=>Number(y.when.includes('逾期'))-Number(x.when.includes('逾期'))),b=take('等对方'),done=take('已完成')
+ return '<div class="hero apart"><div><h1>12 月 21 日 · 今日晨报</h1>待我处理 '+a.length+' 项 · 逾期 '+a.filter(t=>t.when.includes('逾期')).length+' 项 · 等对方 '+b.length+' 项</div>'+(a.length?'<button class="primary" data-open="'+a[0].id+'">开始处理</button>':'')+'</div>'+group('待我处理',a)+(b.length?group('等对方',b):'')+(done.length?'<details><summary>已完成 · '+done.length+' 项</summary>'+group('已完成',done)+'</details>':'')+'<details><summary>其他动态 · 1 封抄送，1 封收据</summary><button data-open="6">加厚纸箱打样已完成</button><button data-open="5">Cloud Hosting 收据</button></details>'
+}
+function paymentStep(m){
+ if(m.id!==4)return ''
+ const t=getTasks(4)[0]
+ if(t.done||t.hasDate)return ''
+ return '<button class="muted" data-payment="1">'+(t.wait?'已收到预计日期，提醒我回复王敏':'已线下询问客户，转为等对方')+'</button>'
+}
+function reading(m){
+ let r=available(),at=r.findIndex(v=>v.id===m.id)
+ const link=mode=>'<a target="_blank" rel="noopener" href="'+file+'e'+m.id+'&amp;mode='+mode+'" class="'+(mode==='reply'?'primary':'')+'">'+({reply:'回复',all:'全部回复',forward:'转发'}[mode])+'</a>'
+ const move=(i,txt,icon)=>'<button aria-label="'+txt+'" '+(r[i]?'data-open="'+r[i].id+'"':'disabled')+'>'+mark(icon)+'</button>'
+ return '<div class="tool"><button data-back="1" aria-label="返回来源">'+mark("M19 12H4m0 0 7-7m-7 7 7 7")+' '+(view==='今日晨报'?'晨报':view)+'</button><span class="line"></span>'+link('reply')+([...m.to,...m.cc].some(a=>a!==m.address&&!m.self.includes(a))?link('all'):'')+link('forward')+'<span class="gap"></span><small>'+(at+1)+' / '+r.length+'</small>'+move(at-1,'上一封','m6 15 6-6 6 6')+move(at+1,'下一封','m6 9 6 6 6-6')+'</div>'+
+ '<article class="card"><h2>'+m.title+'</h2><div class="muted" style="margin:4px 0 14px">'+m.subject+'</div><div class="apart"><b>'+m.sender+'</b><small>'+m.time+'</small></div><div class="muted" style="overflow-wrap:anywhere;margin-bottom:10px">'+m.address+'　发至 '+m.to.join('、')+(m.cc.length?'<br>抄送　'+m.cc.join('、'):'')+'</div><div class="flex">'+m.files.map(f=>'<span class="file">'+f+'</span>').join('')+'</div>'+
+ (m.id===2?'<div class="note warn">涉及税号和签章文件，请使用已知渠道独立核实。</div>':'')+
+ (getTasks(m.id).length?'<div class="note">'+getTasks(m.id).map(t=>item(t,true)).join('')+paymentStep(m)+'</div>':'')+
+ '<div class="apart flex" style="margin-top:15px">'+(m.id===1?'<details><summary>更早往来 2 封</summary><p>12 月 18 日 · 确认 200 箱采购和 8% 折扣。</p><p>昨天 · 已发送发票初稿及装箱单。</p></details>':'<span></span>')+(m.lang==='ZH'?'':'<div class="mode">'+['双语','中文','原文'].map(k=>'<button data-mode="'+k+'" class="'+(k===mode?'on':'')+'">'+k+'</button>').join('')+'</div>')+
+ '</div><div class="body">'+m.paras.map(([a,b])=>(mode!=='中文'||!b?'<p dir="auto">'+a+'</p>':'')+(mode!=='原文'&&b?'<p class="'+(mode==='双语'?'translation':'')+'">'+b+'</p>':'')).join('')+'</div></article>'
+}
+function paint(top=0){
+ rows()
+ let h
+ if(active)h=reading(byId(active))
+ else if(view==='今日晨报')h=digest()
+ else if(view==='待办跟踪')h='<div class="tool">'+['待我处理','等对方','已完成'].map(a=>'<button data-tab="'+a+'" class="'+(a===tab?'selected':'')+'">'+a+' '+take(a).length+'</button>').join('')+'</div>'+group(tab,take(tab))
+ else h='<div class="card"><h2 id="pageTitle"></h2>'+available().map(m=>'<div class="task"><button data-open="'+m.id+'">'+m.title+'<small>'+m.sender+' · '+m.account+'</small></button></div>').join('')+(available().length?'':'<p class="lost">没有匹配的示例邮件</p>')+'</div>'
+ page.innerHTML='<div class="content">'+h+'<div class="foot">离线示例 · 仅演示流程，刷新后重置。写信在独立样稿中打开。</div></div>'
+ if($('#pageTitle'))$('#pageTitle').textContent=view==='搜索结果'?'搜索 “'+q+'”':view
+ page.scrollTop=top
+}
+function jump(v){clearTimeout(readTimer);view=v;active=0;tab='待我处理';main.classList.remove('listing','peek');paint();list.scrollTop=0}
+function openLetter(id){
+ if(!active){oldTop=page.scrollTop;fromList=main.classList.contains('listing')}
+ main.classList.remove('listing');clearTimeout(readTimer);active=id;mode='双语';paint()
+ readTimer=setTimeout(()=>{if(active===id){unread.delete(id);rows()}},2000)
+}
+function back(){if(!active)return;active=0;main.classList.toggle('listing',fromList);paint(oldTop)}
+document.addEventListener('change',e=>{
+ if(e.target.dataset.t==null)return
+ const t=tasks[+e.target.dataset.t];undo={t,before:{...t}};t.done=e.target.checked
+ if(active&&view==='待办跟踪'&&!take(tab).some(t=>t.id===active)){active=0;tab=bucket(t)}
+ paint(page.scrollTop);clearTimeout(timeout);$('#undoBar').hidden=false;timeout=setTimeout(()=>$('#undoBar').hidden=true,5500)
+})
+$('#undo').onclick=()=>{if(!undo)return;Object.assign(undo.t,undo.before);if(view==='待办跟踪')tab=bucket(undo.t);paint(page.scrollTop);$('#undoBar').hidden=true}
+function modal(t,h){$('#dh').textContent=t;$('#modal').innerHTML=h;if(!dialog.open)dialog.showModal()}
+$('#close').onclick=()=>dialog.close()
+const categories={'常规设置':'语言、阅读模式、启动、通知与快捷键','邮箱账户':'每个邮箱有独立的同步范围、发件身份、代理与存储方式。默认优先近 30 天，再回填历史。','AI 与翻译':'云端处理默认未授权。翻译与 AI 写作可分别关闭。模型、术语、费用与预算在这里管理。','AI 记忆':'按范围查看来源，确认、修改、删除或恢复记忆。','邮件规则':'设置分类、重要联系人、晨报、自动销项和跟进。','隐私与安全':'应用锁、权限、风险记录、隔离与误报。外部推送默认关闭。','数据与备份':'查看本机空间、最近有效备份、恢复与迁移。','关于往来':'往来 · Relay　V1.4 设计样稿。仅使用预设邮件与模拟交互。'}
+function prefs(k){modal('设置与规则','<div id="settings"><div>'+Object.keys(categories).map(a=>'<button data-pref="'+a+'" class="'+(k===a?'selected':'')+'">'+a+'</button>').join('')+'</div><div class="note"><h3>'+k+'</h3><p>'+categories[k]+'</p><small>本页演示设置分类</small></div></div>')}
+$('#prefs').onclick=()=>prefs('常规设置')
+function search(){
+ modal('搜索邮件和附件','<input aria-label="查找示例" placeholder="试试 412、马赛、清关，或附件名"><div id="hits"></div><div class="foot">按 Enter 查看全部结果 · 搜索本地示例正文和预置译文</div>')
+ const field=$('#modal input');field.focus()
+ field.oninput=()=>{$('#hits').innerHTML=letters.filter(m=>JSON.stringify(m).toLowerCase().includes(field.value.trim().toLowerCase())).map(m=>'<button data-hit="'+m.id+'">'+m.title+'<br><small>'+m.sender+' · '+m.account+'</small></button>').join('')||'<div class="lost">无匹配邮件</div>'}
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){q=field.value.trim();dialog.close();jump('搜索结果')}}
+ field.oninput()
+}
+$('#find').onclick=search
+$('#fold').onclick=()=>main.classList.toggle(innerWidth<=1070?'peek':'fold')
+$('#openList').onclick=()=>main.classList.toggle('listing')
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ let a=b.dataset
+ if(a.payment&&active===4){
+  const t=getTasks(4)[0]
+  undo={t,before:{...t}}
+  if(!t.wait)Object.assign(t,{text:'等待巴黎客户回复预计付款日期',wait:true,when:'已线下询问'})
+  else Object.assign(t,{text:'将客户预计付款日期回复王敏',wait:false,hasDate:true,when:'已收到日期'})
+  if(view==='待办跟踪')tab=bucket(t)
+  paint(page.scrollTop);clearTimeout(timeout);$('#undoBar').hidden=false;timeout=setTimeout(()=>$('#undoBar').hidden=true,5500)
+ }
+ if(a.view)jump(a.view)
+ if(a.open)openLetter(+a.open)
+ if(a.back)back()
+ if(a.mode){mode=a.mode;paint(page.scrollTop)}
+ if(a.tab){tab=a.tab;paint()}
+ if(a.pref)prefs(a.pref)
+ if(a.info)modal(a.info,'<p class="note">'+(a.info==='发件箱'?'没有未完成发送。离线等待、明确失败和结果待核实的任务在这里分别处理。':a.info==='草稿箱'?'没有已保存草稿。正式应用默认在本地保存，手动同步到云端。':a.info==='分类'?'用户可按自己的工作内容调整分类。此处只示意折叠入口。':'此文件夹没有演示邮件。')+'</p>')
+ if(a.hit){q=$('#modal input').value.trim();dialog.close();jump('搜索结果');openLetter(+a.hit)}
+})
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||dialog.open)return
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();return search()}
+ if(e.key==='Escape'){if(main.classList.contains('peek'))main.classList.remove('peek');else back()}
+ if(active&&!e.ctrlKey&&!e.metaKey&&['j','k'].includes(e.key)){const r=available(),z=r[r.findIndex(m=>m.id===active)+(e.key==='j'?1:-1)];if(z)openLetter(z.id)}
+})
+paint()
+</script></body></html>

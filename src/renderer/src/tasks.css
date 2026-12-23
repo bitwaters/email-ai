@@ -1,0 +1,262 @@
+.day-page {
+  height: 100%;
+  overflow: auto;
+  padding: 15px clamp(18px, 3.6vw, 58px) 40px;
+  color: #353432;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.day-page button,
+.task-settings button,
+.reader > .paper > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 5px;
+  padding: 5px 8px;
+}
+.day-page svg,
+.reader > .paper > button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.day-page button:hover,
+.task-settings button:hover {
+  background: #f1f0ef;
+}
+.work-head,
+.work-row,
+.work-tabs,
+.work-filters,
+.work-actions,
+.day-hero > div,
+.day-page form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.work-head {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.work-head span {
+  margin-right: auto;
+  font-size: 16px;
+  color: #302f2d;
+  font-weight: 600;
+}
+.day-hero {
+  background: #213183;
+  color: white;
+  border-radius: 10px;
+  padding: 19px 21px;
+  position: relative;
+}
+.day-hero svg {
+  height: 22px;
+  width: 22px;
+}
+.day-hero h2 {
+  font-size: 21px;
+  letter-spacing: 0.4px;
+}
+.day-hero p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #e8ebff;
+}
+.day-hero button {
+  position: absolute;
+  right: 15px;
+  top: 16px;
+  background: #ffffff1a;
+  color: white;
+  font-size: 13px;
+}
+.day-hero button:hover {
+  background: #ffffff30;
+}
+.day-hero button svg {
+  width: 15px;
+  height: 15px;
+}
+.day-page section h3,
+.day-page summary {
+  margin: 23px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.day-page h3 small {
+  margin-left: 3px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.day-page details {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.day-page summary {
+  cursor: pointer;
+  margin: 12px 0;
+  color: #5b5854;
+}
+.day-page .work-row {
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  padding: 12px 6px;
+  display: flex;
+}
+.work-row span {
+  flex: 1;
+  min-width: 0;
+}
+.work-row strong,
+.work-row small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.work-row strong {
+  font-weight: 500;
+  font-size: 15px;
+}
+.work-row small,
+.work-row time,
+.scope-note,
+.work-empty p,
+.task-settings p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.work-row time {
+  max-width: 36%;
+  overflow-wrap: anywhere;
+}
+.work-row .late {
+  color: #b7442e;
+}
+.work-row small {
+  margin-top: 3px;
+}
+.work-row svg {
+  color: #8a8884;
+}
+.work-entry {
+  border-bottom: 1px solid #eeedeb;
+}
+.work-entry.selected .work-row {
+  background: #f5f7fb;
+}
+.work-more {
+  font-size: 13px;
+  margin: 10px 8px 15px 30px;
+  overflow-wrap: anywhere;
+  color: #635f5a;
+}
+.day-page .work-quote {
+  display: block;
+  margin: 8px 0;
+  text-align: left;
+  width: 100%;
+  color: #2169a2;
+  background: #f6f7f9;
+  border-left: 2px solid #bfd4e7;
+  padding: 7px 10px;
+  white-space: pre-line;
+}
+.work-actions,
+.day-page form {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.day-page form {
+  background: #faf9f8;
+  padding: 10px;
+}
+.day-page input,
+.day-page select,
+.task-settings input:not([type='checkbox']),
+.task-settings select {
+  max-width: 100%;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px;
+}
+.day-page .work-primary,
+.task-settings button {
+  color: white;
+  background: #1176c9;
+}
+.day-page .work-primary:hover,
+.task-settings button:hover {
+  background: #0768b7;
+}
+.work-tabs {
+  border-bottom: 1px solid var(--line);
+}
+.work-tabs button[aria-pressed='true'] {
+  font-weight: 600;
+  box-shadow: 0 2px 0 #30302f;
+  border-radius: 0;
+}
+.work-filters {
+  margin: 14px 0;
+  color: #767471;
+  font-size: 13px;
+}
+.work-filters button[aria-pressed='true'] {
+  background: #eaf3ff;
+  color: #146bb7;
+}
+.work-empty {
+  text-align: center;
+  margin: 60px auto;
+  color: #74736f;
+}
+.work-empty svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.3;
+}
+.work-empty h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+.scope-note,
+.push-box {
+  margin: 14px 0;
+}
+.task-settings {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+  font-size: 13px;
+}
+.task-settings label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.task-settings button {
+  margin-top: 10px;
+}
+@media (max-width: 1150px) {
+  .day-hero button {
+    position: static;
+    margin-top: 9px;
+  }
+  .day-hero p {
+    font-size: 13px;
+  }
+  .work-head {
+    flex-wrap: wrap;
+  }
+}
