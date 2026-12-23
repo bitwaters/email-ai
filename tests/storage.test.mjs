@@ -4,6 +4,7 @@ import { mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import electron from 'electron'
 import manifest from '../package.json' with { type: 'json' }
 import { executablePath } from './launch.mjs'
@@ -34,6 +35,12 @@ function run(profile, ...args) {
     }
   )
   if (result.error) throw result.error
+  if (result.status === 1) {
+    const code = result.stderr.match(/^RELAY_PROBE [a-z-]+(?: [A-Z_0-9-]+)?\r?$/m)?.[0]?.trim()
+    const files = ['protected-key', 'core.db', 'objects', 'vector.db', 'search.db']
+      .filter((file) => existsSync(join(profile, 'phase-0', file)))
+    console.log(code ?? 'RELAY_PROBE no-report', files.join(','))
+  }
   return result
 }
 

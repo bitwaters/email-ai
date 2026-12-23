@@ -68,6 +68,7 @@ let local: ReturnType<typeof accountService> | undefined
 let core: ReturnType<typeof openDatabase> | undefined
 let bodyProbe = false
 import { verifyStore } from './storage/probe'
+import { failureCode, type ProbeStage } from '../shared/storage-probe'
 import { randomUUID } from 'node:crypto'
 import { ownsSample, request, sample, type Detail } from '../shared/messages'
 
@@ -440,10 +441,11 @@ process.parentPort.on('message', ({ data, ports }) => {
   if (data?.kind === 'unlock' && ports[0]) {
     const port = ports[0]
     port.once('message', async ({ data: vault }) => {
+      let stage: ProbeStage = 'open'
       try {
-        process.parentPort.postMessage(await verifyStore(vault, readSample()))
-      } catch {
-        process.parentPort.postMessage(null)
+        process.parentPort.postMessage(await verifyStore(vault, readSample(), (next) => { stage = next }))
+      } catch (error) {
+        process.parentPort.postMessage({ stage, reason: failureCode(error) })
       } finally {
         vault.key.fill(0)
         port.close()

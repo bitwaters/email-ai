@@ -6,11 +6,13 @@ import { randomUUID } from 'node:crypto'
 import { openDatabase, type Vault } from './database'
 import schema from './core-v1.sql?raw'
 import type { Detail } from '../../shared/messages'
+import type { ProbeStage } from '../../shared/storage-probe'
 
-export async function verifyStore(vault: Vault, input: Detail) {
+export async function verifyStore(vault: Vault, input: Detail, stage: (step: ProbeStage) => void) {
   const db = openDatabase(vault, 'core', schema)
   const { accountId, id, subject, time, from, to } = input
   try {
+    stage('core')
     if (vault.fresh)
       db.transaction(() => {
         db.prepare(
@@ -44,6 +46,7 @@ export async function verifyStore(vault: Vault, input: Detail) {
     if (vault.marker && !row.plain.endsWith(vault.marker)) throw Error('DISK_CHECK')
     const attachment = Buffer.from('签收单 ' + row.plain)
     if (vault.fresh) {
+      stage('publish')
       const object = await publish(vault, accountId, attachment)
       db.transaction(() => {
         db.prepare(
@@ -56,6 +59,7 @@ export async function verifyStore(vault: Vault, input: Detail) {
         ).run(accountId, id)
       })()
     }
+    stage('object')
     const file = db
       .prepare(
         `SELECT object_key,digest FROM blobs b JOIN attachments a
@@ -65,12 +69,14 @@ export async function verifyStore(vault: Vault, input: Detail) {
     const actual = await readObject(vault, accountId, file.object_key)
     if (digest(actual) !== file.digest || !actual.equals(attachment)) throw Error('STORAGE')
     if (vault.fresh && vault.marker) scanWal(vault.dir, 'core', vault.marker)
+    stage('vector')
     let vector
     try {
       vector = verifyVector(vault, db, accountId, row.id)
     } catch {
       vector = null
     }
+    stage('search')
     return {
       created: vault.fresh,
       sqlite: db.prepare('SELECT sqlite_version()').pluck().get(),

@@ -73,8 +73,9 @@
 2026-12-23，经用户授权将 328 个项目文件首次推送至公开仓库 [bitwaters/email-ai](https://github.com/bitwaters/email-ai) 的 main 分支。未包含用户数据、凭据、本地安装包和构建缓存。CI 与本机分别留证，CI 的通过结果不单独解除 T0-07。
 
 - [首轮运行 51399831460](https://github.com/bitwaters/email-ai/actions/runs/51399831460) 对应 [aa07d29](https://github.com/bitwaters/email-ai/commit/aa07d29ba911f50ade353286e02d5dc05b80f413)，手动启动 Windows x64、macOS arm64、macOS x64 三项任务。
-
-- P1 验证脚本误判。首轮 arm64 DMG 在空目录安装后，16 个应用文件与构建结果一致。检查动态库时将 `dist/vec0.dylib` 当作外部依赖。按 [Apple otool 说明](https://github.com/apple-oss-distributions/cctools/blob/main/man/otool-classic.1#L72-L79) 和锁定的两个架构的二进制头核实，此行是 LC_ID_DYLIB，实际加载项是 /usr/lib/libSystem.B.dylib。改为独立读取库标识后只跳过匹配的首行，.node 的每一项仍需校验。`node --test tests/native-package.test.mjs` 验证合法标识、标识错配、缺失依赖、重复项和外部 OpenSSL 路径。等待原生重测。
+- P1 验证脚本误判。首轮 arm64 DMG 在空目录安装后，16 个应用文件与构建结果一致。检查动态库时将 `dist/vec0.dylib` 当作外部依赖。按 [Apple otool 说明](https://github.com/apple-oss-distributions/cctools/blob/main/man/otool-classic.1#L72-L79) 和锁定的两个架构的二进制头核实，此行是 LC_ID_DYLIB，实际加载项是 /usr/lib/libSystem.B.dylib。改为独立读取库标识后只跳过匹配的首行，.node 的每一项仍需校验。`node --test tests/native-package.test.mjs` 验证合法标识、标识错配、缺失依赖、重复项和外部 OpenSSL 路径。第二轮 arm64 原生复测通过此检查。
+- P1 首轮 Windows x64。NSIS 安装和 16 个构建文件核对成功，桌面用例 3/3，存储 0/3。首次存储探针返回 1，现有记录无法区分加载、打开和写入阶段。新增诊断仅允许固定步骤、错误码和预设文件存在性，不输出路径、原始异常或正文。
+- [第二轮运行 51400723909](https://github.com/bitwaters/email-ai/actions/runs/51400723909) 对应 [78dbdc7](https://github.com/bitwaters/email-ai/commit/78dbdc7fd120d355d8e89ad166b3aeaddb430718)。arm64 安装专项 6/6，工作台 1.7b 重启后显示宽度为 224 和 358，符合 1024 像素视口的布局上限。原测试在 1280 像素下保存，重启后直接读取默认窗口。改为在同一尺寸复测实际宽度并直接断言两个保存值，仍要求重启后保留调整结果。
 
 ## 交接
 

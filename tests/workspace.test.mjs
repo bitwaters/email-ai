@@ -147,7 +147,16 @@ test('1.7b 五种窗口和窄窗，双栏宽度记忆，跨账号批量、分类
   assert.equal(await rows.evaluate((el) => el.scrollTop), scroll)
   await app.close()
   app = await secureLaunch(profile)
+  // macOS CI can reopen at 1024 px, where CSS clamps both columns.
+  // Check the stored preferences and compare actual widths at the same viewport.
+  await app.page.setViewportSize({ width: 1280, height: 800 })
   await app.page.locator('.letter').nth(15).waitFor()
+  assert.deepEqual(
+    await app.page.evaluate(() =>
+      ['sidebar', 'list'].map((key) => localStorage.getItem('width.' + key))
+    ),
+    ['255', '370']
+  )
   assert.deepEqual(await widths(app.page), sizes)
   await click('图纸复核')
   await app.page.waitForFunction(() => document.querySelectorAll('.letter').length === 1)
