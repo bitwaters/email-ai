@@ -5,6 +5,7 @@ import { createReadStream, mkdtempSync, readFileSync, readdirSync, writeFileSync
 import { machine, release, tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { getLoadablePath } from 'sqlite-vec'
+import { checkMacLibraries } from './check-mac-libraries.mjs'
 import manifest from '../package.json' with { type: 'json' }
 
 const target = process.platform + '-' + process.arch
@@ -62,11 +63,8 @@ const vector = join(modules, basename(dirname(sourceVector)), basename(sourceVec
 assert.equal(await sha(vector), await sha(sourceVector), '安装的向量扩展与锁定依赖不一致')
 let crypto
 if (mac) {
-  for (const file of [addon, vector]) {
-    const libraries = output('otool', ['-L', file]).split('\n').slice(1)
-    assert.ok(libraries.length > 0)
-    for (const lib of libraries) assert.match(lib.trim(), /^\/(usr\/lib|System\/Library)\//)
-  }
+  checkMacLibraries(output('otool', ['-L', addon]))
+  checkMacLibraries(output('otool', ['-L', vector]), output('otool', ['-D', vector]))
   crypto = 'static libcrypto'
 } else if (windows) {
   const dlls = readdirSync(dest).filter((file) => /^libcrypto-3.*\.dll$/i.test(file))

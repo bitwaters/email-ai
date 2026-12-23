@@ -12,7 +12,7 @@
 - T0-04 通过。`tests/storage.test.mjs` → `src/worker/storage/search.ts`。独立加密 search.db 使用 Intl.Segmenter（zh-CN、word）和 FTS5 unicode61，写入与查询使用相同规范化。发票、INV-2026-0412 在重启前后均找到 notice-0412。跨账号和缺失前导零的 INV-2026-412 不命中。
 - T0-05 通过。Linux x64 的 sqlite-vec 0.1.9 由锁文件固定，构建时固定扩展摘要。`tests/storage.test.mjs` 复跑 1024 维合成向量，首次及重开均返回相同来源 ID，距离 0。隔离 vector.db 后通道关闭、加密全文查询仍成功，未创建替代库。其他平台待实测。
 - T0-06 通过。`tests/storage.test.mjs` 覆盖 AES-256-GCM 合成签收单流式写入、校验、同目录原子发布、提交引用及读回。分别移走密钥、替换为另一套系统封装密钥、模拟系统拒绝、强制 basic_text，应用拒绝打开，三库和附件逐字节不变。截断附件验证失败，放回原件后同案复测成功。
-- T0-07 受阻，0.1a–d 未确认。`.github/workflows/phase-0.yml` 仅配置手动运行，未推送或触发。Linux x64 解包程序通过空目录启动、隔离、加密库重开、检索、附件及异常密钥回归。需在 Windows x64、macOS arm64/x64 的原生 CI 和本机分别构建安装，并用 `RELAY_TEST_BINARY` 指向安装的 Relay.exe 或 Relay.app/Contents/MacOS/Relay，运行 `node --test tests/*.test.mjs` 核对原生依赖与重启结果。不得以 Linux 结果确认 0.1。
+- T0-07 受阻，0.1a–d 未确认。`.github/workflows/phase-0.yml` 当时仅配置了手动运行，后续进度见本页原生安装复测。Linux x64 解包程序通过空目录启动、隔离、加密库重开、检索、附件及异常密钥回归。需在 Windows x64、macOS arm64/x64 的原生 CI 和本机分别构建安装，并用 `RELAY_TEST_BINARY` 指向安装的 Relay.exe 或 Relay.app/Contents/MacOS/Relay，运行 `node --test tests/*.test.mjs` 核对原生依赖与重启结果。不得以 Linux 结果确认 0.1。
 - T0-08、0.2a–d、0.2 通过。`node --test tests/storage.test.mjs` 使用随机 32 位十六进制合成标记，UTF-8、UTF-16LE 正对照均能检出。实扫核心库、全文库、向量库各 1、写入中的 WAL 各 1、附件发布前临时对象 1、正式对象 1、测试诊断导出 1 和测试用户目录其他缓存等 6 个文件、进程错误输出，明文命中均为 0。SQL 临时排序限内存。仅覆盖已实现区域，附件预览缓存及正式诊断包实现后另测。密钥异常与原库比对见 T0-06。
 - T0-09 通过。`tests/desktop.test.mjs` 在后台已领取读取任务时发起重复读取，强制终止该进程。实测事件为实例 1 领取一次 → 退出 → 实例 2 领取一次。界面出现中断提示，点击“重新连接”后重新读到原信。应用进程统计为 1 → 0 → 1。仅限只读任务，不重放写入。
 - T0-10、0.4a–c、0.4 通过（C20 阶段 0 范围）。`node --test tests/recovery.test.mjs` 使用真实 SQLCipher 在线导出，固定读快照后在另一连接提交 12 次写入，原库最终版本 15、恢复版本 2。独立 Node 进程使用空目录，自动选取合成包，独立随机恢复凭据经 stdin 输入，无原钥匙串或邮箱登录。阻断并统计 TCP 连接，尝试 0 次。核对正文、草稿、记忆、签收单字节和关联。错误凭据、损坏附件不发布，已有恢复结果保持不变。仅为存储链路实测，系统文件对话框、跨系统迁移和 C20 后续业务留到对应阶段。
@@ -41,9 +41,9 @@
 
 | 原生目标 | 安装包 | GitHub Actions | 本机 |
 |---|---|---|---|
-| Windows x64 | NSIS EXE | windows-2025 待运行 | 待在干净测试用户下安装 |
-| macOS arm64 | DMG | macos-15 待运行 | 待在 Apple Silicon 原生环境安装 |
-| macOS x64 | DMG | macos-15-intel 待运行 | 待在 Intel Mac 安装 |
+| Windows x64 | NSIS EXE | windows-2025 待核验 | 待在干净测试用户下安装 |
+| macOS arm64 | DMG | macos-15 待核验 | 待在 Apple Silicon 原生环境安装 |
+| macOS x64 | DMG | macos-15-intel 待核验 | 待在 Intel Mac 安装 |
 
 **复现。** 在每台干净的测试机用同一份源码、Node 24.22.3 和 npm 11.19.1。仅使用一次性测试用户，Windows 静默安装会写入该用户的卸载信息。不要在已有 Relay 数据或已安装正式程序的账号上运行。
 
@@ -68,6 +68,14 @@
 - `linux-workspace-failure.json`。1.7b 调整侧栏后等待显示值和保存值一致超过 10 秒，未获得当时的焦点与指针事件，原因未定。为避免其他窗口干扰，`scripts/regression.mjs` 单独执行工作台，再执行其他回归。保留拖动像素、持久化、重启和超时要求，失败时记录焦点和两个宽度值。隔离后原用例通过。
 - `linux-memory-failure.json`。3A 在“使用范围已更新”出现后仍读到旧的写作风格开关值，独立桌面复现。原界面写入后先提示成功再异步读回设置。已在 `src/renderer/src/ai.tsx` 清除上一次提示，读回成功后同时更新开关和提示，读回失败显示错误。未放宽 `tests/ai-ui.test.mjs` 的断言。原用例在源码构建和重新打包的程序中分别通过。此项只用模拟模型，不作为真实服务证据。
 
+### GitHub Actions 原生验证
+
+2026-12-23，经用户授权将 328 个项目文件首次推送至公开仓库 [bitwaters/email-ai](https://github.com/bitwaters/email-ai) 的 main 分支。未包含用户数据、凭据、本地安装包和构建缓存。CI 与本机分别留证，CI 的通过结果不单独解除 T0-07。
+
+- [首轮运行 51399831460](https://github.com/bitwaters/email-ai/actions/runs/51399831460) 对应 [aa07d29](https://github.com/bitwaters/email-ai/commit/aa07d29ba911f50ade353286e02d5dc05b80f413)，手动启动 Windows x64、macOS arm64、macOS x64 三项任务。
+
+- P1 验证脚本误判。首轮 arm64 DMG 在空目录安装后，16 个应用文件与构建结果一致。检查动态库时将 `dist/vec0.dylib` 当作外部依赖。按 [Apple otool 说明](https://github.com/apple-oss-distributions/cctools/blob/main/man/otool-classic.1#L72-L79) 和锁定的两个架构的二进制头核实，此行是 LC_ID_DYLIB，实际加载项是 /usr/lib/libSystem.B.dylib。改为独立读取库标识后只跳过匹配的首行，.node 的每一项仍需校验。`node --test tests/native-package.test.mjs` 验证合法标识、标识错配、缺失依赖、重复项和外部 OpenSSL 路径。等待原生重测。
+
 ## 交接
 
-第 08 章完成 T0-01 至 T0-06、T0-08 至 T0-11。第 07 章确认 0.2、0.3a 和 0.4。G0 未通过。下一项仍为 T0-07，0.1a–d 保持未勾选。当前执行机仅有 Linux，关联的 GitHub 仓库为空且公开，首次上传源码须先确认公开范围。原生 CI 和本机验证完成后再推进 T0-12、T0-13，分别补 0.3b、0.3c。Gmail 为常用邮箱，163 为第二服务。试投须另行确认自有测试账号、收件地址和发送许可。没有真实登录、试投、公开发布或改动真实用户数据。
+第 08 章完成 T0-01 至 T0-06、T0-08 至 T0-11。第 07 章确认 0.2、0.3a 和 0.4。G0 未通过。下一项仍为 T0-07，0.1a–d 保持未勾选。当前工作区运行 Linux，用户确认暂时没有 Windows x64、Apple Silicon 和 Intel Mac 独立测试环境。原生 CI 和本机验证完成后再推进 T0-12、T0-13，分别补 0.3b、0.3c。Gmail 为常用邮箱，163 为第二服务。试投须另行确认自有测试账号、收件地址和发送许可。没有真实登录、试投、发布正式安装包或改动真实用户数据。
