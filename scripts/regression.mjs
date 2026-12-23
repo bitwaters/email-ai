@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -13,7 +13,10 @@ if (process.argv.includes('--after-install-tests')) {
 const remaining = readdirSync('tests')
   .filter((file) => file.endsWith('.test.mjs') && !completed.has(file))
   .map((file) => join('tests', file))
-execFileSync(process.execPath, ['--test', join('tests', drag)], { stdio: 'inherit' })
-execFileSync(process.execPath, ['--test', '--test-concurrency=3', ...remaining], {
-  stdio: 'inherit'
-})
+// Keep the two runs independent. A failed drag case must not hide other
+// platform failures, and a passing second run must not clear the first failure.
+for (const args of [[join('tests', drag)], ['--test-concurrency=3', ...remaining]]) {
+  const result = spawnSync(process.execPath, ['--test', ...args], { stdio: 'inherit' })
+  if (result.error) throw result.error
+  if (result.status !== 0) process.exitCode = 1
+}

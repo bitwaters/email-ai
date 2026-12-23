@@ -64,6 +64,9 @@ export async function secureLaunch(profile, ...args) {
     for (let n = 0; n < 100 && !context.pages().length; n++) await sleep(50)
     const page = context.pages()[0]
     page.setDefaultTimeout(10000)
+    // Start the wide-layout cases with a visible sidebar even on small CI displays.
+    // Narrow-layout cases set their own viewport explicitly.
+    await page.setViewportSize({ width: 1280, height: 800 })
     await page.locator('output').waitFor()
     return {
       page,

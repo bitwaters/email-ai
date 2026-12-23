@@ -78,9 +78,11 @@
 - [第二轮运行 51400723909](https://github.com/bitwaters/email-ai/actions/runs/51400723909) 对应 [78dbdc7](https://github.com/bitwaters/email-ai/commit/78dbdc7fd120d355d8e89ad166b3aeaddb430718)。arm64 安装专项 6/6，工作台 1.7b 重启后显示宽度为 224 和 358，符合 1024 像素视口的布局上限。原测试在 1280 像素下保存，重启后直接读取默认窗口。改为在同一尺寸复测实际宽度并直接断言两个保存值，仍要求重启后保留调整结果。
 - 首轮 Intel Mac 生成并安装 x64 DMG，16 个应用文件核对成功，同样在库标识检查处停止。
 - [第三轮运行 51402747003](https://github.com/bitwaters/email-ai/actions/runs/51402747003) 对应 [d95fa1c](https://github.com/bitwaters/email-ai/commit/d95fa1c4c2f89a2938fb9693e00728b4a1f1d13f)，补充 Windows 脱敏诊断和等视口测试。
-- Windows 加载排查。按 [libuv 的 Windows 实现](https://github.com/nodejs/node/blob/v24.24.0/deps/uv/src/win/dl.c#L42)、[微软的 DLL 搜索顺序](https://learn.microsoft.com/windows/win32/dlls/dynamic-link-library-search-order) 和 [Electron 的解包路径](https://github.com/electron/electron/blob/v45.8.2/shell/common/asar/archive.cc#L458-L460)，将 libcrypto 从程序根目录移到解包后的 better_sqlite3.node 旁。核对安装 DLL 哈希且保留清理 PATH 的验证条件。等待对应平台复测。
+- Windows 加载排查。按 [libuv 的 Windows 实现](https://github.com/nodejs/node/blob/v24.24.0/deps/uv/src/win/dl.c#L42)、[微软的 DLL 搜索顺序](https://learn.microsoft.com/windows/win32/dlls/dynamic-link-library-search-order) 和 [Electron 的解包路径](https://github.com/electron/electron/blob/v45.8.2/shell/common/asar/archive.cc#L458-L460)，将 libcrypto 从程序根目录移到解包后的 better_sqlite3.node 旁。核对安装 DLL 哈希且保留清理 PATH 的验证条件。第四轮 Windows 在清理 PATH 后安装专项 6/6，原装载失败消失。
 - 第三轮在原布局下三次返回 `open ERR_DLOPEN_FAILED`，仅产生受系统保护的密钥，没有核心库。第二轮 Intel Mac 与第三轮两项 macOS 作业因未分配到运行器而取消，均没有测试结果。
 - [第四轮运行 51403335279](https://github.com/bitwaters/email-ai/actions/runs/51403335279) 对应 [32a9295](https://github.com/bitwaters/email-ai/commit/32a9295675a846e361263aa50c48c49cf20b9575)。arm64 安装专项 6/6、工作台 1/1，其余 203/205。P1 测试输入问题。3.7e 和 T2-02 的 C15 分别在移动光标和格式校验时失败，原脚本在 macOS 使用了 Windows 的跳转与全选快捷键。改用平台对应的全选、链接、文首、文末和行尾按键，保留段落内容、局部撤销、字号、链接及表格断言。Linux 安装版复测 `tests/assist-ui.test.mjs`、`tests/parts-ui.test.mjs`、`tests/rich.test.mjs` 共 7/7。
+- 第四轮三个目标均通过安装专项 6/6。Intel Mac 的两项编辑器测试与 arm64 失败位置一致。Windows 首次接入后，1.7b 等待“添加邮箱”超时，当次没有记录窗口宽度。Linux 用 1008 像素内容区复现侧栏自动折叠，展开后可见该操作。在 1280 像素下启动通用桌面用例，1.7b 显式使用 1008 像素展开侧栏并添加第二个模拟账号，保留五种尺寸和 740 像素窄窗验收。两个测试组独立执行，任一失败都令作业失败。
+- [第五轮运行 51406137006](https://github.com/bitwaters/email-ai/actions/runs/51406137006) 对应 [5bb64e8](https://github.com/bitwaters/email-ai/commit/5bb64e8fc8083c2d2cf018b1d6da847d4cd50996)，复测编辑器快捷键。
 
 ## 交接
 

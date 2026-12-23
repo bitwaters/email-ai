@@ -13,7 +13,16 @@ test('1.7b 五种窗口和窄窗，双栏宽度记忆，跨账号批量、分类
   })
   const click = (name) => app.page.getByRole('button', { name, exact: true }).click()
   for (let i = 0; i < 2; i++) {
-    if (i) await click('添加邮箱')
+    if (i) {
+      // A narrow content area hides the sidebar. Adding another account must
+      // still be reachable through its toggle.
+      await app.page.setViewportSize({ width: 1008, height: 730 })
+      const toggle = app.page.getByRole('button', { name: '切换侧栏' })
+      await app.page.locator('button[aria-label="切换侧栏"][aria-expanded="false"]').waitFor()
+      await toggle.click()
+      await click('添加邮箱')
+      await app.page.setViewportSize({ width: 1280, height: 800 })
+    }
     for (const action of ['测试收发连接', '下一步', '跳过 AI 并完成']) await click(action)
   }
   const page = app.page
@@ -149,7 +158,6 @@ test('1.7b 五种窗口和窄窗，双栏宽度记忆，跨账号批量、分类
   app = await secureLaunch(profile)
   // macOS CI can reopen at 1024 px, where CSS clamps both columns.
   // Check the stored preferences and compare actual widths at the same viewport.
-  await app.page.setViewportSize({ width: 1280, height: 800 })
   await app.page.locator('.letter').nth(15).waitFor()
   assert.deepEqual(
     await app.page.evaluate(() =>
