@@ -213,16 +213,20 @@ test('3.7e 生成中前插与另段手改，采用及一次撤销只影响原选
   })
   await click('翻译选区')
   await p.getByText('正在生成…').waitFor()
-  await editor.focus()
-  await p.keyboard.press(editorKeys.start)
+  // Place the caret in the original text node. A native jump from an active
+  // selection can land on a block boundary outside the paragraph on macOS.
+  await editor.evaluate((el) => {
+    el.focus()
+    getSelection().collapse(el.querySelector('p').firstChild, 0)
+  })
   await p.waitForFunction(() => {
     const s = getSelection()
     const first = document.querySelector('.rich-host .tiptap p')
     return s.isCollapsed && first.contains(s.anchorNode) && s.anchorOffset === 0
   })
-  await p.keyboard.press('Enter')
-  await p.keyboard.press(editorKeys.start)
   await p.keyboard.insertText('补充前文')
+  assert.equal(await editor.locator('p').first().innerText(), '补充前文' + first)
+  await p.keyboard.press('Enter')
   await p.keyboard.press(editorKeys.end)
   await p.keyboard.insertText(' 手工追加')
   assert.deepEqual(await editor.locator('p').allInnerTexts(), ['补充前文', first, second + ' 手工追加'])

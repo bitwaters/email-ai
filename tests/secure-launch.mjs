@@ -73,7 +73,10 @@ export async function secureLaunch(profile, ...args) {
         state: 'hidden',
         timeout: 25000
       })
-      if (await page.getByText('无法解锁本地资料，请解锁系统密钥环后重试', { exact: true }).isVisible())
+      if (
+        !args.includes('--relay-deny-unlock') &&
+        (await page.getByText('无法解锁本地资料，请解锁系统密钥环后重试', { exact: true }).isVisible())
+      )
         throw Error('LOCKED')
     }
     return {

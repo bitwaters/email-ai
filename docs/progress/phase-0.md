@@ -50,7 +50,7 @@
 - 0.1a 三个 CI 目标在干净目录安装并启动 Relay 0.8.0，逐项比对 16 个打包文件。还要在独立的 Windows 和两种架构的 Mac 上分别出包安装。
 - 0.1b 三个目标均实测 Electron 45.8.2、SQLCipher 4.20.0 community、SQLite 3.54.1、FTS5、sqlite-vec 0.1.9，外键与 JSON 检查通过。Windows 随包提供 libcrypto-3-x64.dll，macOS 静态链接 libcrypto。各平台的安装包和模块摘要见对应报告。
 - 0.1c、0.1d 各目标在同一测试用户目录启动四次。首次写入、重启、移走向量库、放回向量库后，正文摘要一致，全文和精确查询均返回 `notice-0412`。向量查询依次为距离 0、0、不可用、0，命中时来源均与原信一致。
-- Linux x64 对照。使用与第六轮相同的测试，运行 `npm run verify:native -- linux-x64 --full`，安装专项 6/6、工作台 1/1、其余 205/205，未跳过。记录在 `linuxControl`，不计入上述本机实测。
+- Linux x64 对照。第六轮为 212/212。第八轮新增了保存期间的选区定位和 Windows 系统状态防护用例。对同版源码运行 `npm run typecheck`、`npm run dist`、`npm run verify:native -- linux-x64 --full`，安装专项 6/6、工作台 1/1、其余 207/207，未跳过。记录在 `linuxControl`，不计入上述本机实测。
 
 **复现。** 在每台干净的测试机用同一份源码、Node 24.22.3 和 npm 11.19.1。仅使用一次性测试用户，Windows 静默安装会写入该用户的卸载信息。不要在已有 Relay 数据或已安装正式程序的账号上运行。
 
@@ -100,6 +100,9 @@
 - 第七轮 Intel Mac 212/212。Windows 205/212，5 个发件故障用例全部恢复通过，测试进程正常退出。剩余失败为 4 次强退后列表未出现、2 次接入或同步等待超时、1 次选区编辑缺失原文。保留全部强退、草稿、附件、防重投断言。选区测试现在先验证光标已折叠在首段开头，再按回车。
 - Windows 首启强退涉及资料可用性风险。核对 [Electron #55978](https://github.com/electron/electron/issues/55978) 和 [45.8.2 启动实现](https://github.com/electron/electron/blob/v45.8.2/shell/browser/electron_browser_main_parts.cc#L794-L798)。系统密钥保护可用时，Chromium 仍可能尚未保存新用户的 Local State。首次创建用户库和启用整库恢复副本前，等待本应用的系统封装密钥记录就绪。等待上限 18 秒，异常拒绝继续，不清库、不生成替代密钥、不输出密钥。安装测试单独等候首次打开资料，原界面操作超时和强退时点不变。缺失、损坏、延迟写入和已就绪的合成状态均已覆盖。
 - 第五至第七轮 macos-15 均因托管 arm64 运行器容量不足被取消，未执行安装。按 [GitHub 标准运行器清单](https://github.com/actions/runner-images#available-images) 改用 macos-26 验证原生 arm64，保留 macos-15-intel 和 windows-2025。每次仍校验进程架构、原生模块和安装结果。
+- [第八轮运行 51419773690](https://github.com/bitwaters/email-ai/actions/runs/51419773690) 对应 [340489c](https://github.com/bitwaters/email-ai/commit/340489c7d504f49ac8e8e86a4f0cd37b39115640)，复测首次开启、强退恢复、窄窗、选区编辑、采纳及撤销。
+- 第八轮三个目标安装专项均为 6/6。Intel Mac 214/214，Apple Silicon 213/214，Windows 212/214。Windows 的草稿、建议、附件、倒计时四次强退后均恢复，另两次接入等待也通过。新增保存期间编辑的 3.7e 用例在三台机器都通过。
+- P1 剩余回归。Windows 主动拒绝解锁的测试被启动助手提前拦下。仅在明确传入拒绝开关时由用例自行检查可见提示和 LOCKED 返回码。原 3.7e 用例在 Apple Silicon 等待首段光标超时，Windows 按回车后缺少原文。改为直接定位首段文字开头，确认选区已折叠，用键盘输入前文、核对原句未被覆盖后再按回车分段。仍须检查生成期间的两处手改、原句完整性、焦点、采用和撤销。Linux 安装程序复测两条 3.7e 和首次接入 3/3。
 
 ## 交接
 

@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { secureLaunch } from './secure-launch.mjs'
 // Native movement keys differ on macOS. Home and End scroll there without moving the caret.
 export const editorKeys = process.platform === 'darwin'
-  ? { start: 'Meta+ArrowUp', end: 'Meta+ArrowDown', lineEnd: 'Meta+ArrowRight' }
-  : { start: 'Control+Home', end: 'Control+End', lineEnd: 'End' }
+  ? { end: 'Meta+ArrowDown', lineEnd: 'Meta+ArrowRight' }
+  : { end: 'Control+End', lineEnd: 'End' }
 
 export async function writeApp(t, ...options) {
   const profile = await mkdtemp(join(tmpdir(), 'relay-write-'))
