@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { writeApp } from './write-app.mjs'
+import { editorKeys, writeApp } from './write-app.mjs'
 const first = 'R4 仅供复核，尚未获准施工。'
 const second = '请继续按 R3 施工。'
 async function start(t) {
@@ -218,9 +218,9 @@ test('3.7e 生成中前插与另段手改，采用及一次撤销只影响原选
     getSelection().collapse(el.querySelector('p').firstChild, 0)
   })
   await p.keyboard.press('Enter')
-  await p.keyboard.press('Control+Home')
+  await p.keyboard.press(editorKeys.start)
   await p.keyboard.insertText('补充前文')
-  await p.keyboard.press('Control+End')
+  await p.keyboard.press(editorKeys.end)
   await p.keyboard.insertText(' 手工追加')
   assert.deepEqual(await editor.locator('p').allInnerTexts(), ['补充前文', first, second + ' 手工追加'])
   await result(p).or(p.locator('.assist-notice')).first().waitFor()

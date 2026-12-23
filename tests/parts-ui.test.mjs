@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { writeFile, rename } from 'node:fs/promises'
 import { join } from 'node:path'
-import { writeApp } from './write-app.mjs'
+import { editorKeys, writeApp } from './write-app.mjs'
 test('C15 插入附件、粘贴图片、拖放、替换、等比缩放，源文件移走后密文库恢复', async (t) => {
   const c = await writeApp(t)
   const { click } = c
@@ -17,7 +17,7 @@ test('C15 插入附件、粘贴图片、拖放、替换、等比缩放，源文�
   await rename(file, file + '.moved')
   const png =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='
-  await p.locator('.rich-host .tiptap').press('End')
+  await p.locator('.rich-host .tiptap').press(editorKeys.lineEnd)
   await p.locator('.rich-host .tiptap').evaluate((el, png) => {
     const clipboardData = new DataTransfer()
     clipboardData.items.add(
