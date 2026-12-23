@@ -41,11 +41,13 @@
 
 | 原生目标 | 安装包 | GitHub Actions | 本机 |
 |---|---|---|---|
-| Windows x64 | NSIS EXE | windows-2025 安装专项 6/6 | 待在干净测试用户下安装 |
-| macOS arm64 | DMG | macos-15 安装专项 6/6 | 待在 Apple Silicon 原生环境安装 |
-| macOS x64 | DMG | macos-15-intel 安装专项 6/6 | 待在 Intel Mac 安装 |
+| Windows x64 | NSIS EXE | [windows-2025](https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158900336941) 安装专项 6/6，含专项共 214/214 | 待在干净测试用户下安装 |
+| macOS arm64 | DMG | [macos-26](https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158900336582) 安装专项 6/6，含专项共 214/214 | 待在 Apple Silicon 原生环境安装 |
+| macOS x64 | DMG | [macos-15-intel](https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158916892337) 安装专项 6/6，含专项共 214/214 | 待在 Intel Mac 安装 |
 
-**验收进度。** [原生验证记录](phase-0-native.json) 按作业编号保存结果。`ci` 列出提交、运行链接、失败步骤、测试组计数和归档摘要。`installedProbes` 仅收录已通过安装专项的原始脱敏报告。核对归档 SHA-256、源码提交、工作流编号、目标架构及锁文件后再收录。专项通过但随后回归失败的报告保留 `regression: failed`。未取得运行器的作业没有验证结果。
+**验收进度。** [第九轮 GitHub Actions](https://github.com/bitwaters/email-ai/actions/runs/51424234642) 已成功，三个目标均使用提交 [fa2739a](https://github.com/bitwaters/email-ai/commit/fa2739a11d9cba68773d28a1b2fb592e1f4312b8)。每个目标的 214 项包括安装专项 6 项、工作台 1 项和其余回归 207 项，其中含独立 Node 进程和本地替身。未跳过、未取消。独立本机验收尚缺三套环境，T0-07 仍受阻，0.1a–d 暂不勾选。
+
+[原生验证记录](phase-0-native.json) 按作业编号保存结果。`ci` 列出提交、运行链接、失败步骤、测试组计数和归档摘要。`installedProbes` 仅收录已通过安装专项且有归档的原始脱敏报告。核对归档 SHA-256、源码提交、工作流编号、目标架构及锁文件后再收录。专项通过但随后回归失败的报告保留 `regression: failed`。未取得运行器的作业没有验证结果。
 
 - 0.1a 三个 CI 目标在干净目录安装并启动 Relay 0.8.0，逐项比对 16 个打包文件。还要在独立的 Windows 和两种架构的 Mac 上分别出包安装。
 - 0.1b 三个目标均实测 Electron 45.8.2、SQLCipher 4.20.0 community、SQLite 3.54.1、FTS5、sqlite-vec 0.1.9，外键与 JSON 检查通过。Windows 随包提供 libcrypto-3-x64.dll，macOS 静态链接 libcrypto。各平台的安装包和模块摘要见对应报告。
@@ -103,6 +105,9 @@
 - [第八轮运行 51419773690](https://github.com/bitwaters/email-ai/actions/runs/51419773690) 对应 [340489c](https://github.com/bitwaters/email-ai/commit/340489c7d504f49ac8e8e86a4f0cd37b39115640)，复测首次开启、强退恢复、窄窗、选区编辑、采纳及撤销。
 - 第八轮三个目标安装专项均为 6/6。Intel Mac 214/214，Apple Silicon 213/214，Windows 212/214。Windows 的草稿、建议、附件、倒计时四次强退后均恢复，另两次接入等待也通过。新增保存期间编辑的 3.7e 用例在三台机器都通过。
 - P1 剩余回归。Windows 主动拒绝解锁的测试被启动助手提前拦下。仅在明确传入拒绝开关时由用例自行检查可见提示和 LOCKED 返回码。原 3.7e 用例在 Apple Silicon 等待首段光标超时，Windows 按回车后缺少原文。改为直接定位首段文字开头，确认选区已折叠，用键盘输入前文、核对原句未被覆盖后再按回车分段。仍须检查生成期间的两处手改、原句完整性、焦点、采用和撤销。Linux 安装程序复测两条 3.7e 和首次接入 3/3。
+- [第九轮运行 51424234642](https://github.com/bitwaters/email-ai/actions/runs/51424234642) 对应 [fa2739a](https://github.com/bitwaters/email-ai/commit/fa2739a11d9cba68773d28a1b2fb592e1f4312b8)。与第八轮相比只改动测试及阶段记录。Linux 使用同一份 ZIP 重新安装，214/214，`linuxControl` 保存本轮结果。
+- 第九轮 Windows x64、Apple Silicon 均为 214/214。四条强退恢复、首次接入与拒绝解锁、两条 3.7e 均通过。Intel Mac 首次未分配到托管运行器，单独重跑该任务。重跑保留的另外两个平台结果按第一次运行的作业编号记录，各计一次。
+- [Intel Mac 第二次调度](https://github.com/bitwaters/email-ai/actions/runs/51424234642/attempts/2) 在相同提交上通过 214/214。三份归档的安装包 SHA-256 前 12 位分别为 Windows x64 `85bd8008baa7`、macOS arm64 `ae014c6b5e4c`、macOS x64 `aacd31cbe9d8`。完整摘要见各作业 `installer.sha256`。这是安装验证，不包括升级、试用、签名、公证或对外发行。
 
 ## 交接
 

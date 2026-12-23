@@ -825,6 +825,161 @@
         "id": 17699963731,
         "digest": "sha256:2b3972a492104028a71139d18d1bf166bee29482766cca271cbcfcc9e230f729"
       }
+    },
+    {
+      "run": 51424234642,
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "job": 158900336582,
+      "jobUrl": "https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158900336582",
+      "target": "darwin-arm64",
+      "conclusion": "success",
+      "failedSteps": [],
+      "fileCheck": "16 个打包文件与构建产物逐一匹配",
+      "checks": [
+        {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 16769.88
+        },
+        {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 15890.066125
+        },
+        {
+          "tests": 207,
+          "pass": 207,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 220394.672667
+        }
+      ],
+      "failureCases": [],
+      "probe": [
+        "RELAY_PROBE open SQLITE_NOTADB protected-key,core.db,objects,vector.db,search.db",
+        "RELAY_PROBE object UNKNOWN protected-key,core.db,objects,vector.db,search.db"
+      ],
+      "artifact": {
+        "id": 17701667243,
+        "digest": "sha256:396c834458873699e38c13e53ff00885dc3e5d89fbffaca2e4dd874f6fce88df"
+      }
+    },
+    {
+      "run": 51424234642,
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "job": 158900336060,
+      "jobUrl": "https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158900336060",
+      "target": "darwin-x64",
+      "conclusion": "cancelled",
+      "checks": [],
+      "failureCases": [],
+      "probe": [],
+      "execution": "not-run"
+    },
+    {
+      "run": 51424234642,
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "job": 158900336941,
+      "jobUrl": "https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158900336941",
+      "target": "win32-x64",
+      "conclusion": "success",
+      "failedSteps": [],
+      "fileCheck": "16 个打包文件与构建产物逐一匹配",
+      "checks": [
+        {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 53921.3249
+        },
+        {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 19426.646
+        },
+        {
+          "tests": 207,
+          "pass": 207,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 527283.471
+        }
+      ],
+      "failureCases": [],
+      "probe": [
+        "RELAY_PROBE object UNKNOWN protected-key,core.db,objects,vector.db,search.db"
+      ],
+      "artifact": {
+        "id": 17703630783,
+        "digest": "sha256:13a54919f395df7dd40d38e72673c6b93bb5b70347212966cdf4665be2606702"
+      }
+    },
+    {
+      "run": 51424234642,
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "job": 158916892337,
+      "jobUrl": "https://github.com/bitwaters/email-ai/actions/runs/51424234642/job/158916892337",
+      "target": "darwin-x64",
+      "conclusion": "success",
+      "failedSteps": [],
+      "fileCheck": "16 个打包文件与构建产物逐一匹配",
+      "checks": [
+        {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 19748.61497
+        },
+        {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 17758.292885
+        },
+        {
+          "tests": 207,
+          "pass": 207,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 427337.749455
+        }
+      ],
+      "failureCases": [],
+      "probe": [
+        "RELAY_PROBE open SQLITE_NOTADB protected-key,core.db,objects,vector.db,search.db",
+        "RELAY_PROBE object UNKNOWN protected-key,core.db,objects,vector.db,search.db"
+      ],
+      "artifact": {
+        "id": 17702459885,
+        "digest": "sha256:3b747a4b3cde83363e7fad49dc690561ec54ed8d95affc07aedca5b8fff1a813"
+      }
     }
   ],
   "installedProbes": {
@@ -2111,6 +2266,327 @@
           }
         }
       ]
+    },
+    "158900336582": {
+      "scope": "T0-07",
+      "installedTests": [
+        "desktop.test.mjs",
+        "storage.test.mjs"
+      ],
+      "regression": "passed",
+      "origin": "actions",
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "run": "51424234642",
+      "attempt": "1",
+      "time": "2026-12-23T20:02:03.109Z",
+      "target": "darwin-arm64",
+      "osRelease": "25.6.0",
+      "node": "24.22.3",
+      "installer": {
+        "name": "Relay-0.8.0-arm64.dmg",
+        "sha256": "ae014c6b5e4c8d1a30c0dac7c1e429a84047793079b8a86d1eb4de59551e2e32"
+      },
+      "lockSha256": "a4a21271c340fa046917795a4e666e589afcd73ab46d46944b0087a4e4635a1b",
+      "binarySha256": "54c2aee7b6fe869b54c13902e05a4ce10b8125179d697a56398cb1f5a5760857",
+      "asarSha256": "a42194ccafa96859b4a62431e32568bf8731dfcde447d89c63e529720236bf14",
+      "unpacked": {
+        "sqlcipherSha256": "559a200f9e813ad47608c572d236e5deea1fa9afc0c6dd41c39ff7a5fc3dcb3b",
+        "vectorSha256": "193e480c50b59a55977d166f4aaf0e1bc8832d6963516e5950f39e4d2ce0b793",
+        "crypto": "static libcrypto"
+      },
+      "storage": [
+        {
+          "platform": "darwin",
+          "arch": "arm64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": true,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "450cd07f84625b59f4d192187c141738bb283be22540a775ac45424d8de8e319",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        },
+        {
+          "platform": "darwin",
+          "arch": "arm64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "450cd07f84625b59f4d192187c141738bb283be22540a775ac45424d8de8e319",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        },
+        {
+          "platform": "darwin",
+          "arch": "arm64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "450cd07f84625b59f4d192187c141738bb283be22540a775ac45424d8de8e319",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": null
+        },
+        {
+          "platform": "darwin",
+          "arch": "arm64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "450cd07f84625b59f4d192187c141738bb283be22540a775ac45424d8de8e319",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        }
+      ]
+    },
+    "158916892337": {
+      "scope": "T0-07",
+      "installedTests": [
+        "desktop.test.mjs",
+        "storage.test.mjs"
+      ],
+      "regression": "passed",
+      "origin": "actions",
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "run": "51424234642",
+      "attempt": "2",
+      "time": "2026-12-23T20:29:14.199Z",
+      "target": "darwin-x64",
+      "osRelease": "24.6.0",
+      "node": "24.22.3",
+      "installer": {
+        "name": "Relay-0.8.0-x64.dmg",
+        "sha256": "aacd31cbe9d858e9482b85bc9b0294a22d84572404e09f4c9442b61dec847fa7"
+      },
+      "lockSha256": "a4a21271c340fa046917795a4e666e589afcd73ab46d46944b0087a4e4635a1b",
+      "binarySha256": "8421b1af1ef42ab8e92b56985d5d661f674576068841311bebdde7e41d3726d9",
+      "asarSha256": "dfcc000fe718d0a1ad5324623245a36f5b88a90e33e9594300c0c5bcae021a51",
+      "unpacked": {
+        "sqlcipherSha256": "13060da914bf8f2df36edf912d7ef15532f30eac472f5e533b8940819f8845e8",
+        "vectorSha256": "d39d33d16d302d57440d9a9cdbe3cc095e8324aa96b979b5171f545a6346996d",
+        "crypto": "static libcrypto"
+      },
+      "storage": [
+        {
+          "platform": "darwin",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": true,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "b2d56a69782d149d8f0f7ebedf3b15a5c4151557d668df63527a98dde73e0e0e",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        },
+        {
+          "platform": "darwin",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "b2d56a69782d149d8f0f7ebedf3b15a5c4151557d668df63527a98dde73e0e0e",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        },
+        {
+          "platform": "darwin",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "b2d56a69782d149d8f0f7ebedf3b15a5c4151557d668df63527a98dde73e0e0e",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": null
+        },
+        {
+          "platform": "darwin",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "darwin",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "b2d56a69782d149d8f0f7ebedf3b15a5c4151557d668df63527a98dde73e0e0e",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        }
+      ]
+    },
+    "158900336941": {
+      "scope": "T0-07",
+      "installedTests": [
+        "desktop.test.mjs",
+        "storage.test.mjs"
+      ],
+      "regression": "passed",
+      "origin": "actions",
+      "commit": "fa2739a11d9cba68773d28a1b2fb592e1f4312b8",
+      "run": "51424234642",
+      "attempt": "1",
+      "time": "2026-12-23T20:09:18.983Z",
+      "target": "win32-x64",
+      "osRelease": "10.0.26100",
+      "node": "24.22.3",
+      "installer": {
+        "name": "Relay-0.8.0-x64.exe",
+        "sha256": "85bd8008baa7d60d024272d6ed07bd7077114deae9c796cbada17bb78cfc8f7d"
+      },
+      "lockSha256": "a4a21271c340fa046917795a4e666e589afcd73ab46d46944b0087a4e4635a1b",
+      "binarySha256": "3dd6fab85c41c2533bbce933f65a487e54f5803d320788d7c9571269b1f6c8a0",
+      "asarSha256": "e4aa3deba2aee9d1fa9962aa53125b4dcc31898a0d3f55986e2ec25134465454",
+      "unpacked": {
+        "sqlcipherSha256": "39f36b57c88ce24cc93c90ad478694004ec93b774376e1e31ac47c00a3797c65",
+        "vectorSha256": "fcf98662a7ad9dce394b96a88f91032047823831b951c76636787c312a6476e6",
+        "crypto": {
+          "name": "libcrypto-3-x64.dll",
+          "sha256": "5466aa5c1a08757c8b5bc8aa19efd6151d1a5d9b5fe5977e26b46ea8ea540fc6"
+        }
+      },
+      "storage": [
+        {
+          "platform": "win32",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "win32",
+          "created": true,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "31e6a9071f27d7587c2bfefefdaaacb66354a15d9e2ed369132f04e8563a74bf",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        },
+        {
+          "platform": "win32",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "win32",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "31e6a9071f27d7587c2bfefefdaaacb66354a15d9e2ed369132f04e8563a74bf",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        },
+        {
+          "platform": "win32",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "win32",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "31e6a9071f27d7587c2bfefefdaaacb66354a15d9e2ed369132f04e8563a74bf",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": null
+        },
+        {
+          "platform": "win32",
+          "arch": "x64",
+          "packaged": true,
+          "version": "0.8.0",
+          "electron": "45.8.2",
+          "backend": "win32",
+          "created": false,
+          "sqlite": "3.54.1",
+          "sqlcipher": "4.20.0 community",
+          "digest": "31e6a9071f27d7587c2bfefefdaaacb66354a15d9e2ed369132f04e8563a74bf",
+          "id": "notice-0412",
+          "fts5": "notice-0412",
+          "exact": "notice-0412",
+          "vector": {
+            "version": "v0.1.9",
+            "id": "notice-0412",
+            "distance": 0
+          }
+        }
+      ]
     }
   },
   "linuxControl": {
@@ -2154,7 +2630,7 @@
       ],
       "regression": "passed",
       "origin": "local",
-      "time": "2026-12-23T19:33:59.681Z",
+      "time": "2026-12-23T19:55:11.268Z",
       "target": "linux-x64",
       "osRelease": "6.18.64",
       "node": "24.22.3",
@@ -2180,7 +2656,7 @@
           "created": true,
           "sqlite": "3.54.1",
           "sqlcipher": "4.20.0 community",
-          "digest": "e70709992a61d64bda6cc6c3a33d63e8732f6f94d9938a618272a9648e1bdb8c",
+          "digest": "dfb0f5dd5df17d6fd0fd9d8ce751f2a4c9d8a5dc24dc3e3ecc81c8c0b6bcbc43",
           "id": "notice-0412",
           "fts5": "notice-0412",
           "exact": "notice-0412",
@@ -2200,7 +2676,7 @@
           "created": false,
           "sqlite": "3.54.1",
           "sqlcipher": "4.20.0 community",
-          "digest": "e70709992a61d64bda6cc6c3a33d63e8732f6f94d9938a618272a9648e1bdb8c",
+          "digest": "dfb0f5dd5df17d6fd0fd9d8ce751f2a4c9d8a5dc24dc3e3ecc81c8c0b6bcbc43",
           "id": "notice-0412",
           "fts5": "notice-0412",
           "exact": "notice-0412",
@@ -2220,7 +2696,7 @@
           "created": false,
           "sqlite": "3.54.1",
           "sqlcipher": "4.20.0 community",
-          "digest": "e70709992a61d64bda6cc6c3a33d63e8732f6f94d9938a618272a9648e1bdb8c",
+          "digest": "dfb0f5dd5df17d6fd0fd9d8ce751f2a4c9d8a5dc24dc3e3ecc81c8c0b6bcbc43",
           "id": "notice-0412",
           "fts5": "notice-0412",
           "exact": "notice-0412",
@@ -2236,7 +2712,7 @@
           "created": false,
           "sqlite": "3.54.1",
           "sqlcipher": "4.20.0 community",
-          "digest": "e70709992a61d64bda6cc6c3a33d63e8732f6f94d9938a618272a9648e1bdb8c",
+          "digest": "dfb0f5dd5df17d6fd0fd9d8ce751f2a4c9d8a5dc24dc3e3ecc81c8c0b6bcbc43",
           "id": "notice-0412",
           "fts5": "notice-0412",
           "exact": "notice-0412",
