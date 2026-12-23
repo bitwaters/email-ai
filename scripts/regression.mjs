@@ -16,7 +16,13 @@ const remaining = readdirSync('tests')
 // Keep the two runs independent. A failed drag case must not hide other
 // platform failures, and a passing second run must not clear the first failure.
 for (const args of [[join('tests', drag)], ['--test-concurrency=3', ...remaining]]) {
-  const result = spawnSync(process.execPath, ['--test', ...args], { stdio: 'inherit' })
+  // TAP prints failure details immediately, even if another file hangs.
+  // Bound each file independently so a leaked handle cannot consume the CI job.
+  const result = spawnSync(
+    process.execPath,
+    ['--test', '--test-timeout=720000', '--test-reporter=tap', ...args],
+    { stdio: 'inherit' }
+  )
   if (result.error) throw result.error
   if (result.status !== 0) process.exitCode = 1
 }

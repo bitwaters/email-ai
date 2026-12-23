@@ -41,9 +41,16 @@
 
 | 原生目标 | 安装包 | GitHub Actions | 本机 |
 |---|---|---|---|
-| Windows x64 | NSIS EXE | windows-2025 待核验 | 待在干净测试用户下安装 |
-| macOS arm64 | DMG | macos-15 待核验 | 待在 Apple Silicon 原生环境安装 |
-| macOS x64 | DMG | macos-15-intel 待核验 | 待在 Intel Mac 安装 |
+| Windows x64 | NSIS EXE | windows-2025 安装专项 6/6 | 待在干净测试用户下安装 |
+| macOS arm64 | DMG | macos-15 安装专项 6/6 | 待在 Apple Silicon 原生环境安装 |
+| macOS x64 | DMG | macos-15-intel 安装专项 6/6 | 待在 Intel Mac 安装 |
+
+**验收进度。** [原生验证记录](phase-0-native.json) 按作业编号保存结果。`ci` 列出提交、运行链接、失败步骤、测试组计数和归档摘要。`installedProbes` 仅收录已通过安装专项的原始脱敏报告。核对归档 SHA-256、源码提交、工作流编号、目标架构及锁文件后再收录。专项通过但随后回归失败的报告保留 `regression: failed`。未取得运行器的作业没有验证结果。
+
+- 0.1a 三个 CI 目标在干净目录安装并启动 Relay 0.8.0，逐项比对 16 个打包文件。还要在独立的 Windows 和两种架构的 Mac 上分别出包安装。
+- 0.1b 三个目标均实测 Electron 45.8.2、SQLCipher 4.20.0 community、SQLite 3.54.1、FTS5、sqlite-vec 0.1.9，外键与 JSON 检查通过。Windows 随包提供 libcrypto-3-x64.dll，macOS 静态链接 libcrypto。各平台的安装包和模块摘要见对应报告。
+- 0.1c、0.1d 各目标在同一测试用户目录启动四次。首次写入、重启、移走向量库、放回向量库后，正文摘要一致，全文和精确查询均返回 `notice-0412`。向量查询依次为距离 0、0、不可用、0，命中时来源均与原信一致。
+- Linux x64 对照。使用与第六轮相同的测试，运行 `npm run verify:native -- linux-x64 --full`，安装专项 6/6、工作台 1/1、其余 205/205，未跳过。记录在 `linuxControl`，不计入上述本机实测。
 
 **复现。** 在每台干净的测试机用同一份源码、Node 24.22.3 和 npm 11.19.1。仅使用一次性测试用户，Windows 静默安装会写入该用户的卸载信息。不要在已有 Relay 数据或已安装正式程序的账号上运行。
 
@@ -57,7 +64,7 @@
 - 0.1c、0.1d 由 `tests/storage.test.mjs` 在首次写入、退出重开、移走向量库、放回再开四次进程间核对同一摘要及全文、精确查询来源。向量正常时距离为 0，移走时向量结果为空且全文可查。缺少扩展或恢复失败保留验收缺口。安装专项通过后再跑其余回归，记录中的 `regression` 仅在其余测试全部成功后写成 `passed`。
 - 回退时先退出程序，Windows 通过测试用户的卸载入口移除本次应用，macOS 移除本次临时副本。保留脱敏证据并回收一次性环境，不触碰原用户资料。
 
-**本轮证据。** `Relay-0.8.0-T0-07-evidence.zip` 仅含下列 Linux 对照和静态检查，无 Windows 或 macOS 已安装结论。
+**公开推送前的 Linux 记录。** `Relay-0.8.0-T0-07-evidence.zip` 仅含下列 Linux 对照和静态检查。后续原生 CI 结果见下文。
 
 - `linux-control.json` 和 `regression.json`。Debian 13 x64、Electron 45.8.2、临时 GNOME 密钥环。执行 `npm run dist` 和 `npm run verify:native -- linux-x64 --full`。新 ZIP 的 SHA-256 为 `cb5b54f503c866a3f2cdf9df87f73886f777f91ddc66ebaabfbb6b07c45c23d7`。最终单轮 210/210，未跳过。桌面和存储 6/6，工作台 1/1，其余 203/203。其余回归包括 Node 及本地替身测试。四次均命中同一封合成邮件，向量结果依次为距离 0、0、不可用、0。SQLite 3.54.1、SQLCipher 4.20.0、sqlite-vec 0.1.9。
 - 干净目录 `npm ci --prefer-offline --no-audit` 重建原生模块并通过 `npm run typecheck`。首次下载 Electron 失败，按 npm 包中 checksums.json 验证缓存 ZIP 后设置 `electron_config_cache` 重试 `npm run build`，16 个文件与已打包内容一致。单独改变构建内容或保留旧文件时校验均拒绝。Linux 指定三种其他目标也全部拒绝。
@@ -83,6 +90,9 @@
 - [第四轮运行 51403335279](https://github.com/bitwaters/email-ai/actions/runs/51403335279) 对应 [32a9295](https://github.com/bitwaters/email-ai/commit/32a9295675a846e361263aa50c48c49cf20b9575)。arm64 安装专项 6/6、工作台 1/1，其余 203/205。P1 测试输入问题。3.7e 和 T2-02 的 C15 分别在移动光标和格式校验时失败，原脚本在 macOS 使用了 Windows 的跳转与全选快捷键。改用平台对应的全选、链接、文首、文末和行尾按键，保留段落内容、局部撤销、字号、链接及表格断言。Linux 安装版复测 `tests/assist-ui.test.mjs`、`tests/parts-ui.test.mjs`、`tests/rich.test.mjs` 共 7/7。
 - 第四轮三个目标均通过安装专项 6/6。Intel Mac 的两项编辑器测试与 arm64 失败位置一致。Windows 首次接入后，1.7b 等待“添加邮箱”超时，当次没有记录窗口宽度。Linux 用 1008 像素内容区复现侧栏自动折叠，展开后可见该操作。在 1280 像素下启动通用桌面用例，1.7b 显式使用 1008 像素展开侧栏并添加第二个模拟账号，保留五种尺寸和 740 像素窄窗验收。两个测试组独立执行，任一失败都令作业失败。
 - [第五轮运行 51406137006](https://github.com/bitwaters/email-ai/actions/runs/51406137006) 对应 [5bb64e8](https://github.com/bitwaters/email-ai/commit/5bb64e8fc8083c2d2cf018b1d6da847d4cd50996)，复测编辑器快捷键。
+- [第六轮运行 51406586583](https://github.com/bitwaters/email-ai/actions/runs/51406586583) 对应 [03aa22c](https://github.com/bitwaters/email-ai/commit/03aa22c1d9c567f4bc0cb230f1ad0fcc843545b1)，补测窄窗接入和宽窗回归。第四至第六轮之间仅修改测试、回归脚本和阶段记录，应用及打包配置相同。
+- 第五、第六轮 Intel Mac 均为 212/212，两个编辑器用例通过。两轮 arm64 均因运行器不足取消。第五轮 Windows 仍在旧的“添加邮箱”步骤超时。第六轮 Windows 安装专项 6/6、1.7b 通过，后续回归有 8 项失败，在 45 分钟上限被取消，没有生成完整汇总。
+- P1 第六轮 Windows 回归。5 个模拟发件用例均涉及数据库重开，另有两次强退恢复和一次局部采纳失败。原日志没有保留异常详情。Node 24 最小复现确认清理钩子按注册顺序执行，首个抛错会中断后续清理。将测试目录移除延至文件测试进程退出，给重开的库、索引和回环服务器留出关闭顺序。强退用例在 Windows 上只终止自己启动的 Electron 进程树。改用 TAP 逐例输出错误，每个回归文件限时 12 分钟，保留独立的 45 分钟作业上限及原场景断言。Linux 发件、检索、备份和重放复测 20/20。
 
 ## 交接
 

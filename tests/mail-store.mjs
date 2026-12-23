@@ -4,6 +4,14 @@ import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { openDatabase } from '../src/worker/storage/database.ts'
 
+// t.after hooks run in registration order. Later hooks may still own a
+// reopened database or search index. Windows cannot remove those files until
+// all handles close, and an early cleanup error would skip the remaining hooks.
+const directories = new Set()
+process.once('exit', () => {
+  for (const dir of directories) rmSync(dir, { recursive: true, force: true, maxRetries: 4 })
+})
+
 export const schema = (file) =>
   readFileSync(new URL('../src/worker/storage/' + file + '.sql', import.meta.url), 'utf8')
 export function openCore(vault, version = 16) {
@@ -35,11 +43,11 @@ export function openCore(vault, version = 16) {
 }
 export function mailStore(t) {
   const vault = { dir: mkdtempSync(join(tmpdir(), 'relay-mail-')), key: randomBytes(32), fresh: true }
+  directories.add(vault.dir)
   const db = openCore(vault)
   t.after(() => {
     if (db.open) db.close()
     vault.key.fill(0)
-    rmSync(vault.dir, { recursive: true, force: true, maxRetries: 4 })
   })
   for (const provider of ['gmail', '163', 'graph']) {
     db.prepare(

@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { setTimeout as sleep } from 'node:timers/promises'
 import electron from 'electron'
@@ -73,7 +73,11 @@ export async function secureLaunch(profile, ...args) {
       close,
       inspector,
       crash: async () => {
-        child.kill('SIGKILL')
+        // Windows terminates just the process identified by child.kill().
+        // Crash this test's whole Electron tree before reopening its profile.
+        if (process.platform === 'win32' && child.exitCode === null && child.signalCode === null) {
+          execFileSync('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'pipe' })
+        } else child.kill('SIGKILL')
         await exited
       }
     }
