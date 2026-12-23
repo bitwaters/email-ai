@@ -20,7 +20,7 @@ for (const args of [[join('tests', drag)], ['--test-concurrency=3', ...remaining
   // Bound each file independently so a leaked handle cannot consume the CI job.
   const result = spawnSync(
     process.execPath,
-    ['--test', '--test-timeout=720000', '--test-reporter=tap', ...args],
+    ['--test', '--import', './scripts/test-deadline.mjs', '--test-reporter=tap', ...args],
     { stdio: 'inherit' }
   )
   if (result.error) throw result.error

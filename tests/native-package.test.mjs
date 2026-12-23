@@ -1,7 +1,29 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { checkMacLibraries } from '../scripts/check-mac-libraries.mjs'
+import { waitForWindowsState } from '../src/main/windows-state.ts'
 import { failureCode, probeFailure } from '../src/shared/storage-probe.ts'
+
+test('T0-07 Windows 首次保护前等待系统状态持久化，缺失或损坏时不创建替代资料', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'relay-state-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = join(dir, 'Local State')
+  await assert.rejects(waitForWindowsState(dir, 0), /^Error: LOCKED$/)
+  assert.deepEqual(await readdir(dir), [])
+  for (const invalid of ['{', '{}', '{"os_crypt":{"encrypted_key":""}}']) {
+    await writeFile(file, invalid)
+    await assert.rejects(waitForWindowsState(dir, 0), /^Error: LOCKED$/)
+  }
+  await rm(file)
+  const pending = waitForWindowsState(dir, 2000)
+  await writeFile(file, '{"os_crypt":{"encrypted_key":"synthetic"}}')
+  await pending
+  await waitForWindowsState(dir, 0)
+  assert.deepEqual(await readdir(dir), ['Local State'])
+})
 
 test('T0-07 仅忽略经独立核对的 dylib 自身标识，保留所有依赖检查', () => {
   const id = 'vec0.dylib:\ndist/vec0.dylib'

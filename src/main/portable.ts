@@ -10,6 +10,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { readFile, writeFile, realpath } from 'node:fs/promises'
 import { join, dirname, sep } from 'node:path'
 import { profileDirectory } from './vault'
+import { waitForWindowsState } from './windows-state'
 import { activate } from './profile'
 import { fail, type Response } from '../shared/accounts'
 
@@ -59,6 +60,14 @@ export async function recover(
   }
   if (signal.aborted || !allowed()) return fail('POLICY')
   const base = app.getPath('userData')
+  if (process.platform === 'win32' && choice.scope === 'full') {
+    try {
+      await waitForWindowsState(base)
+    } catch {
+      return fail('LOCKED')
+    }
+    if (signal.aborted || !allowed()) return fail('POLICY')
+  }
   const id = randomUUID()
   const target =
     choice.scope === 'full' ? { dir: join(base, id), key: randomBytes(32), fresh: false } : undefined

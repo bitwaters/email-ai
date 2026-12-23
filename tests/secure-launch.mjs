@@ -68,6 +68,14 @@ export async function secureLaunch(profile, ...args) {
     // Narrow-layout cases set their own viewport explicitly.
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.locator('output').waitFor()
+    if (process.platform === 'win32') {
+      await page.getByText('正在打开本地资料…', { exact: true }).waitFor({
+        state: 'hidden',
+        timeout: 25000
+      })
+      if (await page.getByText('无法解锁本地资料，请解锁系统密钥环后重试', { exact: true }).isVisible())
+        throw Error('LOCKED')
+    }
     return {
       page,
       close,

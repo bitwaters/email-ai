@@ -251,6 +251,8 @@ export function Workspace({ accounts, version, settings, add }: Props) {
     const width = window.matchMedia('(min-width:1024px)')
     const resize = () => toggle(width.matches)
     width.addEventListener('change', resize)
+    // The window can cross the breakpoint between initial render and subscription.
+    resize()
     return () => width.removeEventListener('change', resize)
   }, [])
   const marked = items.filter((m) => checked.has(key(m)))

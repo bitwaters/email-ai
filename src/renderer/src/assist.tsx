@@ -56,6 +56,7 @@ export function useAssistance(
   const [running, wait] = useState(false)
   const [copying, copied] = useState(false)
   const current = useRef<Write>(undefined)
+  const preparing = useRef<Task>(undefined)
   const seq = useRef(0)
   const saved = useRef({ from: 1, to: 1, top: 0 })
   const range = useRef<Anchor>(undefined)
@@ -85,6 +86,7 @@ export function useAssistance(
   const list = task === 'pointReply' ? answers.filter(Boolean).join('\n') : instruction
   function release() {
     seq.current++
+    preparing.current = undefined
     if (current.current) void api.release({ draft: current.current.draft, jobId: current.current.jobId })
     current.current = undefined
   }
@@ -132,16 +134,17 @@ export function useAssistance(
   useEffect(() => {
     if (!ed) return
     const cancel = () => {
-      if (current.current) reset('授权或术语已更改，请重新生成', false)
+      if (current.current || preparing.current) reset('授权或术语已更改，请重新生成', false)
     }
     window.addEventListener('relay:language', cancel)
     window.addEventListener('relay:terms', cancel)
     const track = ({ transaction: tr }: { transaction: Editor['state']['tr'] }) => {
-      if (!tr.docChanged || !current.current) return
+      const active = current.current?.task ?? preparing.current
+      if (!tr.docChanged || !active) return
       const a = range.current
       if (!a) {
         reset(
-          current.current.task === 'reverse' ? '正文已更改，旧回译已失效' : '正文已更改，请重新生成',
+          active === 'reverse' ? '正文已更改，旧回译已失效' : '正文已更改，请重新生成',
           false
         )
         return
@@ -204,6 +207,9 @@ export function useAssistance(
   })
   useLayoutEffect(() => {
     if (!busy || !page.current) return
+    // A selection suggestion is shown beside the editable draft. If the user
+    // resumed typing, keep both their caret and scroll position when it arrives.
+    if (result && range.current && ed && !ed.isDestroyed && ed.view.hasFocus()) return
     if (view === 'draft' && ed && result) restoreView(ed, saved.current.top)
     else {
       if (result) area.current?.focus({ preventScroll: true })
@@ -254,11 +260,15 @@ export function useAssistance(
     copied(false)
     expand(false)
     if (override?.range) range.current = override.range
+    // Saving can span several edits. Map the original selection through those
+    // edits before pairing it with the revision that actually reaches disk.
+    preparing.current = kind
     if (!(await support.flush(true))) {
       if (id === seq.current) reset('草稿保存失败，未调用模型')
       return
     }
     if (id !== seq.current) return
+    preparing.current = undefined
     const job: Write = {
       jobId: crypto.randomUUID(),
       draft: version(draft.current),

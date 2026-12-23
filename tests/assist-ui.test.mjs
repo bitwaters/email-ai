@@ -213,9 +213,12 @@ test('3.7e 生成中前插与另段手改，采用及一次撤销只影响原选
   })
   await click('翻译选区')
   await p.getByText('正在生成…').waitFor()
-  await editor.evaluate((el) => {
-    el.focus()
-    getSelection().collapse(el.querySelector('p').firstChild, 0)
+  await editor.focus()
+  await p.keyboard.press(editorKeys.start)
+  await p.waitForFunction(() => {
+    const s = getSelection()
+    const first = document.querySelector('.rich-host .tiptap p')
+    return s.isCollapsed && first.contains(s.anchorNode) && s.anchorOffset === 0
   })
   await p.keyboard.press('Enter')
   await p.keyboard.press(editorKeys.start)
@@ -226,6 +229,7 @@ test('3.7e 生成中前插与另段手改，采用及一次撤销只影响原选
   await result(p).or(p.locator('.assist-notice')).first().waitFor()
   assert.deepEqual(await p.locator('.assist-notice').allTextContents(), [])
   await result(p).waitFor()
+  assert.ok(await editor.evaluate((el) => el.contains(document.activeElement)), '选区建议不能抢走正文输入焦点')
   await click('采用')
   await p.locator('.assist-panel').waitFor({ state: 'detached' })
   const values = () => editor.locator('p').allInnerTexts()
@@ -236,6 +240,34 @@ test('3.7e 生成中前插与另段手改，采用及一次撤销只影响原选
   ])
   await click('撤销')
   assert.deepEqual(await values(), ['补充前文', first, second + ' 手工追加'])
+})
+test('3.7e 保存尚未返回时前插文字，翻译仍完整覆盖原选区', async (t) => {
+  const app = await start(t)
+  await enter(app)
+  const p = app.page
+  const editor = box(p)
+  await editor.evaluate((el) => {
+    const text = el.querySelector('p').firstChild
+    el.focus()
+    getSelection().setBaseAndExtent(text, 0, text, text.length)
+  })
+  // Both actions occur in one browser task, before the save IPC can resolve.
+  await p.getByRole('button', { name: '翻译选区' }).evaluate((button) => {
+    button.click()
+    const el = document.querySelector('.rich-host .tiptap')
+    el.focus()
+    getSelection().collapse(el.querySelector('p').firstChild, 0)
+    document.execCommand('insertText', false, '复核说明：')
+  })
+  const translated = 'R4 is for review only and is not approved for construction.'
+  assert.equal(await result(p).inputValue(), translated)
+  const values = () => editor.locator('p').allInnerTexts()
+  assert.deepEqual(await values(), ['复核说明：' + first, second])
+  await app.click('采用')
+  await p.locator('.assist-panel').waitFor({ state: 'detached' })
+  assert.deepEqual(await values(), ['复核说明：' + translated, second])
+  await app.click('撤销')
+  assert.deepEqual(await values(), ['复核说明：' + first, second])
 })
 test('3.9a 长信非零滚动位置、切换模型和取消', async (t) => {
   const app = await start(t)

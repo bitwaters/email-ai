@@ -16,8 +16,9 @@ test('1.7b 五种窗口和窄窗，双栏宽度记忆，跨账号批量、分类
     if (i) {
       // A narrow content area hides the sidebar. Adding another account must
       // still be reachable through its toggle.
-      await app.page.setViewportSize({ width: 1008, height: 730 })
       const toggle = app.page.getByRole('button', { name: '切换侧栏' })
+      await app.page.locator('button[aria-label="切换侧栏"][aria-expanded="true"]').waitFor()
+      await app.page.setViewportSize({ width: 1008, height: 730 })
       await app.page.locator('button[aria-label="切换侧栏"][aria-expanded="false"]').waitFor()
       await toggle.click()
       await click('添加邮箱')

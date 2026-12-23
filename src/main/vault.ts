@@ -2,6 +2,7 @@ import { app, MessageChannelMain, safeStorage, type UtilityProcess } from 'elect
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { randomBytes } from 'node:crypto'
 import { join } from 'node:path'
+import { waitForWindowsState } from './windows-state'
 
 // Probes and synthetic accounts cannot share keys, data or recovery state.
 export async function unlockProbe(
@@ -16,6 +17,7 @@ export async function unlockProbe(
   )
     throw Error('LOCKED')
   if (!(await safeStorage.isAsyncEncryptionAvailable())) throw Error('LOCKED')
+  if (!job && process.platform === 'win32') await waitForWindowsState(app.getPath('userData'))
   const dir = scope === 'simulated' ? await profileDirectory() : join(app.getPath('userData'), scope)
   const envelope = join(dir, 'protected-key')
   let fresh = false
